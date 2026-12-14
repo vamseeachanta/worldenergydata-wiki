@@ -41,6 +41,6 @@ Verified 2026-05-20: data.bsee.gov terms of use states "Data on this website is 
 ## Cross-references
 
 - Library: [`vamseeachanta/worldenergydata`](https://github.com/vamseeachanta/worldenergydata) → `src/worldenergydata/bsee/`
-- Raw data: `/mnt/ace/0_mrv/` and `/mnt/ace/data/` (off-repo canonical)
+- [Agency data source](https://www.data.bsee.gov/)
 - MMS predecessor: [`wiki/mms/index.md`](../mms/index.md)
 - Adjacent regulator (Norway): worldenergydata sodir module (not yet promoted to wiki)

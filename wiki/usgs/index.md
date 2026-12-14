@@ -39,5 +39,5 @@ Verified 2026-05-20: usgs.gov/information-policies states "USGS-authored or prod
 
 ## Cross-references
 
-- Raw data: `/mnt/ace/data/` (when ingested)
-- Adjacent: BSEE for offshore production / lease data; private llm-wiki reservoir-engineering for vendor-licensed reservoir-simulation tools
+- [Agency data source](https://www.usgs.gov/)
+- Adjacent: BSEE for offshore production / lease data

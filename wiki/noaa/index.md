@@ -28,7 +28,7 @@ The library wrapper is `worldenergydata.metocean.cli_fetch`.
 
 ## Contribution-status carve-out
 
-NDBC includes ship-of-opportunity reports and some private-sector wind-farm SCADA contributions. Per-page `contribution_status: mixed_private_contributors` flags those datasets — when in doubt, route the summary public and keep full data at `/mnt/ace/`.
+NDBC includes ship-of-opportunity reports and some private-sector wind-farm SCADA contributions. Per-page `contribution_status: mixed_private_contributors` flags those datasets — when in doubt, route the summary public and keep full data outside this wiki.
 
 ## Public-domain status
 
@@ -41,5 +41,4 @@ Verified 2026-05-20: noaa.gov/disclaimer states "information presented on these 
 ## Cross-references
 
 - Library: [`vamseeachanta/worldenergydata`](https://github.com/vamseeachanta/worldenergydata) → `src/worldenergydata/metocean/`
-- Raw data: `/mnt/ace/data/` (off-repo)
-- Methodology context (vendor-licensed): see private llm-wiki naval-architecture methodology pages by prose reference only
+- [Agency data source](https://www.noaa.gov/)
