@@ -20,7 +20,7 @@ This wiki publishes summaries and methods for public federal datasets. Keep lice
 | [BSEE](wiki/bsee/index.md) | Bureau of Safety and Environmental Enforcement (US DOI) | scaffolded |
 | [NOAA](wiki/noaa/index.md) | National Oceanic and Atmospheric Administration (US DOC) | scaffolded |
 | [USGS](wiki/usgs/index.md) | US Geological Survey (US DOI) | scaffolded |
-| [MMS](wiki/mms/index.md) | Minerals Management Service (US DOI legacy, dissolved 2010 → BSEE / BOEM / ONRR) | scaffolded |
+| [MMS](wiki/mms/index.md) | Minerals Management Service (US DOI legacy, reorganized 2010–2011 → BSEE / BOEM / ONRR) | scaffolded |
 
 ## Page-shape contract
 

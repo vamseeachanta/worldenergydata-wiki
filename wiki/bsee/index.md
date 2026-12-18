@@ -2,16 +2,17 @@
 title: "BSEE — Bureau of Safety and Environmental Enforcement"
 tags: [bsee, regulator, offshore, oil-gas, public-domain]
 added: 2026-05-20
-last_updated: 2026-05-20
+last_updated: 2026-12-18
 domain: bsee
 source_authority: "Bureau of Safety and Environmental Enforcement (US DOI)"
 visibility: public-federal-data
 license: public-domain
 contribution_status: us_federal_only
-last_license_check: 2026-05-20
+last_license_check: 2026-12-18
 sources:
   - https://www.data.bsee.gov/
-  - https://www.bsee.gov/disclaimer
+  - https://www.bsee.gov/site-page/disclaimer
+  - https://www.bsee.gov/about-bsee/our-organization/organizational-history
 ---
 
 # BSEE — Bureau of Safety and Environmental Enforcement
@@ -20,19 +21,21 @@ US Department of the Interior agency responsible for safety and environmental en
 
 ## Data corpus scope
 
-BSEE publishes production data, well records, lease block summaries, incident reports, and inspection results. The full catalog at `worldenergydata/data/modules/bsee/` is ≈2.6 GB and includes:
+BSEE publishes production data, well records, platform and pipeline records, incident investigations and inspection results. The worldenergydata source registry (`data/catalog/source-registry.yml`) lists these BSEE raw-data files:
 
-- Production data (current + paleowells; oil, gas, condensate by lease block)
-- Well records (drilling permits, completion reports, plug-and-abandonment)
-- Lease block summaries (acreage, water depth, operator history)
-- Incident reports (loss of well control, spills, equipment failures)
-- Inspection reports (compliance findings, civil penalties)
+- Production: `ProductionRawData.zip`
+- Wells: `APDRawData.zip` (permits), `BoreholeRawData.zip`, `eWellWARRawData.zip`, `eWellEORRawData.zip`, `eWellAPMRawData.zip`
+- Platforms and pipelines: `PlatStrucRawData.zip`, `PipePermRawData.zip`, `PermStrucRawData.zip`, `PipeLocRawData.zip`
+- Incidents and inspections: `IncInvRawData.zip` (incident investigations), `INCSRawData.zip` (incidents of non-compliance), [offshore incident statistics](https://www.bsee.gov/stats-facts/offshore-incident-statistics)
+- Deepwater qualification: `DeepQualRawData.zip`
+
+Files are fetched from [data.bsee.gov](https://www.data.bsee.gov/) and kept outside Git. The well files are rebuilt daily by BSEE, so cite the retrieval date with any count.
 
 The library wrapper is `worldenergydata.bsee.api` — `ProductionQuery`, `WellsQuery`, `CompaniesQuery`.
 
 ## Public-domain status
 
-Verified 2026-05-20: data.bsee.gov terms of use states "Data on this website is in the public domain" (17 USC §105). Stamp `last_license_check` on every derived page; quarterly audit per [#429](https://github.com/vamseeachanta/worldenergydata/issues/429).
+Verified 2026-12-18: the [BSEE disclaimer](https://www.bsee.gov/site-page/disclaimer) (linked from the data.bsee.gov footer) states "Information presented on this website is considered public information and may be distributed or copied." US federal government work, 17 USC §105. Stamp `last_license_check` on every derived page; quarterly audit per [#429](https://github.com/vamseeachanta/worldenergydata/issues/429).
 
 ## Pages
 
@@ -40,7 +43,7 @@ Verified 2026-05-20: data.bsee.gov terms of use states "Data on this website is 
 
 ## Cross-references
 
-- Library: [`vamseeachanta/worldenergydata`](https://github.com/vamseeachanta/worldenergydata) → `src/worldenergydata/bsee/`
+- Library: [`vamseeachanta/worldenergydata`](https://github.com/vamseeachanta/worldenergydata) → `packages/worldenergydata-bsee/src/worldenergydata/bsee/`
 - [Agency data source](https://www.data.bsee.gov/)
 - MMS predecessor: [`wiki/mms/index.md`](../mms/index.md)
-- Adjacent regulator (Norway): worldenergydata sodir module (not yet promoted to wiki)
+- Adjacent regulator (Norway): worldenergydata `sodir` package (`packages/worldenergydata-sodir/`; Norwegian open data, out of scope for this federal wiki)
