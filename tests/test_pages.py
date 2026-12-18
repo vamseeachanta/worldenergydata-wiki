@@ -151,3 +151,10 @@ def test_data_limits_in_existing_builder(monkeypatch, tmp_path):
     build_pages.build()
     for page in tmp_path.glob("*.html"):
         assert 'Data limits.' in page.read_text(), page.name
+
+
+def test_relative_domain_links_point_to_built_pages():
+    import build_pages
+    assert build_pages._md_link_rewrite("../mms/index.md") == "mms.html"
+    assert build_pages._md_link_rewrite("wiki/bsee/index.md#pages") == "bsee.html#pages"
+    assert build_pages._md_link_rewrite("https://example.gov/a/index.md") == "https://example.gov/a/index.md"

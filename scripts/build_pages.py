@@ -68,10 +68,12 @@ _CODE = re.compile(r"`([^`]+)`")
 
 
 def _md_link_rewrite(url: str) -> str:
-    # wiki/<domain>/index.md -> <domain>.html ; ./index.md style -> index
-    m = re.search(r"wiki/([a-z]+)/index\.md", url)
+    # wiki/<domain>/index.md or ../<domain>/index.md -> <domain>.html
+    if "://" in url:
+        return url
+    m = re.search(r"(?:^|/)([a-z]+)/index\.md(#.*)?$", url)
     if m:
-        return f"{m.group(1)}.html"
+        return f"{m.group(1)}.html{m.group(2) or ''}"
     return url
 
 
