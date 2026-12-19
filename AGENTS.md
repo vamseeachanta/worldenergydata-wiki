@@ -1,8 +1,34 @@
 # worldenergydata-wiki
 
-Edit pages under `wiki/`. Run `python -m pytest tests` and `python scripts/build_pages.py`. Inspect the generated pages in `public/` for internal links and private paths.
+Public wiki of knowledge derived from US federal public-domain energy data: BSEE, NOAA, USGS and MMS. The ingestion code and
+the dataset catalogue are in the companion library, [worldenergydata](https://github.com/vamseeachanta/worldenergydata).
 
-PUBLIC wiki of derived knowledge from US federal public-domain energy data (BSEE / NOAA / USGS / MMS).
-- Only public-domain federal material, except (a) supporting SPE/OTC/JPT source pages per MIGRATION_MANIFEST.md (DOI-only, fair-use quotes ≤ 50 words) and (b) mixed-contributor datasets (`contribution_status: mixed_private_contributors`, e.g. NDBC ship-of-opportunity, wind-farm SCADA): the redacted summary stays public here, the full data stays out of this repo (README.md, MIGRATION_MANIFEST.md).
-- Page frontmatter: follow the full schema in [README.md § Page-shape contract](README.md#page-shape-contract).
-- Companion library: worldenergydata. Routing: README.md, MIGRATION_MANIFEST.md, wiki/.
+The 10 harness rules apply: fleet-ops `harness/AGENTS.md`. The rules below are for this repository only.
+
+## Layout
+
+| Path | Content |
+|---|---|
+| `wiki/<domain>/` | The pages. Edit these. |
+| `scripts/build_pages.py` | Builds the static site into `public/`, which Git ignores |
+| `scripts/check_pages.py` | Checks the disclosures on the live pages |
+| `reports/pages/` | Dated records of those checks |
+| `MIGRATION_MANIFEST.md` | Where each kind of material goes, and what stays out |
+
+## Rules
+
+- Use only public-domain federal material, with two exceptions:
+  - supporting SPE, OTC and JPT source pages: DOI only, with fair-use quotes of at most 50 words;
+  - datasets with mixed contributors (`contribution_status: mixed_private_contributors`, for example NDBC
+    ship-of-opportunity reports and wind-farm SCADA): publish the redacted summary here and keep the full data out.
+- Give each page the full frontmatter in [README.md](README.md#page-shape-contract).
+- This repository is public. Do not publish private paths, client records, licensed standards or private notes.
+
+## Test
+
+```sh
+python -m pytest tests
+python scripts/build_pages.py
+```
+
+Then check the pages in `public/` for broken internal links and private paths.
