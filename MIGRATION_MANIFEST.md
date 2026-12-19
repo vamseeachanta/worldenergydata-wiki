@@ -1,28 +1,33 @@
 ---
 title: "Migration manifest — public energy datasets"
 added: 2026-05-20
-last_updated: 2026-12-14
+last_updated: 2026-12-19
 domain: cross-domain
 ---
 
-# Migration manifest — public-data corpus routing
+# Where material goes
 
-Publish new analyses of public federal data here. Review older material page by page before copying it. Exclude licensed interpretations, correspondence and project inputs.
+New analyses of public federal data are published in this wiki. Older material is reviewed page by page before it is copied here.
 
-## Source data and software
+## What belongs here
 
-Keep raw files outside Git. Cite the agency dataset URL and version in each page. Use the [public library](https://github.com/vamseeachanta/worldenergydata) for ingestion code and the dataset catalogue.
-
-## What LANDS HERE going forward
-
-| Artifact class | Lands at | Notes |
+| Material | Location | Note |
 |---|---|---|
-| New BSEE-derived analyses | `wiki/bsee/<topic>.md` | Use the page-shape contract from README.md |
-| New NOAA-derived methodology / dataset summaries | `wiki/noaa/<topic>.md` | NOAA mixed-contributor datasets (e.g., NDBC ship-of-opportunity) carry `contribution_status: mixed_private_contributors` — route summary public, keep the full data outside this wiki |
-| New USGS-derived material | `wiki/usgs/<topic>.md` | Geological surveys, oil-and-gas reserve assessments, mineral economics |
-| New MMS legacy material | `wiki/mms/<topic>.md` | Pre-2010 MMS publications under 17 USC §105 |
-| New academic papers cited as supporting context (SPE, OTC, JPT) | `wiki/<domain>/sources/<paper>.md` | DOI-only references; verbatim quoting under fair-use ≤ 50 words per source |
+| BSEE analyses | `wiki/bsee/<topic>.md` | |
+| NOAA methods and dataset summaries | `wiki/noaa/<topic>.md` | Some datasets have private contributors, such as NDBC ship-of-opportunity reports. Set `contribution_status: mixed_private_contributors`, publish the redacted summary and keep the full data out. |
+| USGS surveys, reserve assessments and mineral economics | `wiki/usgs/<topic>.md` | |
+| MMS publications from before 2010 | `wiki/mms/<topic>.md` | Public domain under 17 USC §105 |
+| Supporting papers from SPE, OTC and JPT | `wiki/<domain>/sources/<paper>.md` | Cite by DOI only. Quote at most 50 words per source under fair use. |
 
-## Exclusions
+Each page follows the [page-shape contract](README.md#page-shape-contract).
 
-Keep vendor standards, client records and mixed analyses with unclear rights outside the public collection. Recheck the source terms when a publisher changes them and record the review date in `last_license_check`.
+## What stays out
+
+- Licensed interpretations and vendor standards
+- Client records, correspondence and project inputs
+- Mixed analyses with unclear rights
+- Raw data files. Cite the agency dataset URL and version on the page.
+
+The ingestion code and the dataset catalogue are in the [public library](https://github.com/vamseeachanta/worldenergydata).
+
+When a publisher changes its terms, check them again and record the date in `last_license_check`.

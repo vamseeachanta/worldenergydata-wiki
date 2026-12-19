@@ -1,30 +1,47 @@
 # worldenergydata-wiki
 
-Public-domain US federal energy data wiki — derived knowledge pages for BSEE / NOAA / USGS / MMS data corpora.
+Public summaries and methods for US federal energy data from BSEE, NOAA, USGS and MMS. Read it at
+[vamseeachanta.github.io/worldenergydata-wiki](https://vamseeachanta.github.io/worldenergydata-wiki/).
 
-**Companion repo**: [`vamseeachanta/worldenergydata`](https://github.com/vamseeachanta/worldenergydata) — the Python library that fetches and processes these data sources. This wiki holds the derived knowledge surface (concept pages, methodology notes, dataset-summary pages, cross-references); the library holds the raw data + scrapers.
+This repository holds the written pages only. The Python library
+[worldenergydata](https://github.com/vamseeachanta/worldenergydata) fetches and processes the data.
 
-## License
+## Pages
 
-- **Prose / wiki content**: CC-BY-4.0 ([LICENSE](LICENSE))
-- **Any code (scripts, CI, tooling)**: MIT ([LICENSE-CODE](LICENSE-CODE))
+There is one page per agency. Each page gives the data the agency publishes, what the library covers, and the sources.
 
-The underlying data sources are US federal public-domain works (17 USC §105). Their public-domain status is preserved through derivation.
+| Page | Agency |
+|---|---|
+| [BSEE](wiki/bsee/index.md) | Bureau of Safety and Environmental Enforcement, Department of the Interior |
+| [NOAA](wiki/noaa/index.md) | National Oceanic and Atmospheric Administration, Department of Commerce |
+| [USGS](wiki/usgs/index.md) | US Geological Survey, Department of the Interior |
+| [MMS](wiki/mms/index.md) | Minerals Management Service. It was reorganized in 2010 and 2011 into BSEE, BOEM and ONRR. |
 
-This wiki publishes summaries and methods for public federal datasets. Keep licensed standards, restricted inputs and private notes separate.
+## Build and test
 
-## Domain coverage
+The checks run on Python 3.11. The build uses only the standard library. The tests need `pytest`.
 
-| Domain | Source authority | Status |
-|---|---|---|
-| [BSEE](wiki/bsee/index.md) | Bureau of Safety and Environmental Enforcement (US DOI) | scaffolded |
-| [NOAA](wiki/noaa/index.md) | National Oceanic and Atmospheric Administration (US DOC) | scaffolded |
-| [USGS](wiki/usgs/index.md) | US Geological Survey (US DOI) | scaffolded |
-| [MMS](wiki/mms/index.md) | Minerals Management Service (US DOI legacy, reorganized 2010–2011 → BSEE / BOEM / ONRR) | scaffolded |
+```sh
+python -m pytest tests
+python scripts/build_pages.py
+```
+
+The build writes the site to `public/`, which is not in Git. A push to `main` that changes a page or the builder publishes the site.
+
+## Add or change a page
+
+1. Confirm that the source is in the public domain, from its terms of use or under 17 USC §105.
+2. Put the page in `wiki/<domain>/`. [MIGRATION_MANIFEST.md](MIGRATION_MANIFEST.md) says where each kind of material goes and
+   what stays out.
+3. Cite the dataset by agency, product identifier, release and source URL. Leave out local storage paths.
+4. Give the page the frontmatter below and set `last_license_check` to the date of the check.
+5. Run the tests and the build.
+
+Do not add licensed standards, restricted inputs or private notes.
 
 ## Page-shape contract
 
-All wiki pages use YAML frontmatter with these fields:
+Every page starts with these YAML fields:
 
 ```yaml
 ---
@@ -43,18 +60,15 @@ sources:
 ---
 ```
 
-- Use `visibility: public-federal-data` for all published pages.
-- `contribution_status: mixed_private_contributors` flags datasets like NDBC ship-of-opportunity reports or wind-farm SCADA contributions; mixed entries route private with a redacted public summary on this side.
-- `last_license_check` supports the quarterly license-drift audit per [#429](https://github.com/vamseeachanta/worldenergydata/issues/429).
+- `visibility` is `public-federal-data` on every published page.
+- `contribution_status` is `mixed_private_contributors` for data with private contributors, such as NDBC ship-of-opportunity
+  reports or wind-farm SCADA. Publish only the redacted summary here. Keep the full data out of this repository.
+- `last_license_check` is the date on which the source terms were last read. Check them every quarter.
 
-Cite the public dataset by agency, product identifier, release and source URL. Omit local storage paths.
+## License
 
-## Contributing
-
-Public-domain status verification is required before any new data source lands. Confirm via the source's terms of use OR by 17 USC §105 inheritance, and stamp `last_license_check` on the page.
-
-See [MIGRATION_MANIFEST.md](MIGRATION_MANIFEST.md) for the post-2026-05-20 migration policy.
-
-## Related
-
-- Issue: [vamseeachanta/worldenergydata#429](https://github.com/vamseeachanta/worldenergydata/issues/429) — the routing-decision issue that created this repo
+| Material | License |
+|---|---|
+| Wiki pages and other text | CC-BY-4.0, [LICENSE](LICENSE) |
+| Scripts and workflows | MIT, [LICENSE-CODE](LICENSE-CODE) |
+| The federal source data | Public domain, 17 USC §105 |
