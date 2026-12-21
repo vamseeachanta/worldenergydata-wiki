@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.11'
+          python-version: '3.12'
       - name: Build static site (stdlib only)
         run: python scripts/build_pages.py
       - uses: actions/upload-pages-artifact@v3
