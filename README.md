@@ -19,7 +19,9 @@ There is one page per agency. Each page gives the data the agency publishes, wha
 
 ## Build and test
 
-The checks run on Python 3.11. The build uses only the standard library. The tests need `pytest`.
+CI uses Python 3.12. The build uses only the standard library. The tests need `pytest`.
+Every pull request builds the site and checks disclosures and reproducibility.
+Page, builder and checker edits run all page tests. Main and nightly runs cover the full suite.
 
 ```sh
 python -m pytest tests
