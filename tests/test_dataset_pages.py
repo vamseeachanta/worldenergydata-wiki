@@ -112,3 +112,13 @@ def test_noaa_coops_page_is_published_and_linked(tmp_path):
     assert 'class="badges"' in html and 'class="data-limits"' in html
     assert "datagetter" in html and "COOPSClient" in html and "cm/s" in html
     assert 'href="noaa-coops-tides-and-currents.html"' in (tmp_path / "noaa.html").read_text(encoding="utf-8")
+
+
+def test_noaa_ncei_coastal_relief_page_is_published_and_linked(tmp_path):
+    page = ROOT / "wiki/noaa/ncei-coastal-relief-model.md"
+    assert build_pages.published_pages()["noaa-ncei-coastal-relief-model.html"] == page
+    build_pages.build(tmp_path)
+    html = (tmp_path / "noaa-ncei-coastal-relief-model.html").read_text(encoding="utf-8")
+    assert 'class="badges"' in html and 'class="data-limits"' in html
+    assert "plan_crm_subset" in html and "max_cells" in html and "crm_vol3" in html
+    assert 'href="noaa-ncei-coastal-relief-model.html"' in (tmp_path / "noaa.html").read_text(encoding="utf-8")

@@ -39,6 +39,7 @@ Verified 2026-12-18: the [NWS disclaimer](https://www.weather.gov/disclaimer) (N
 
 - [NOAA NDBC standard meteorological archive (stdmet yearly files)](../noaa/ndbc-standard-meteorological.md): the yearly station files, the 19 columns and their library names, the two parsers and the analysis helpers
 - [NOAA CO-OPS tides and currents](../noaa/coops-tides-and-currents.md): the data and metadata endpoints, the source register record, the water-level, current and prediction parsers, and the current-unit question
+- [NOAA NCEI U.S. Coastal Relief Model](../noaa/ncei-coastal-relief-model.md): the CRM volume endpoints, the terrain catalog verification record, and the library's volume discovery, bounded subset planner and fetch receipt
 
 ## Cross-references
 
