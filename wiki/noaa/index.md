@@ -38,6 +38,7 @@ Verified 2026-12-18: the [NWS disclaimer](https://www.weather.gov/disclaimer) (N
 ## Pages
 
 - [NOAA NDBC standard meteorological archive (stdmet yearly files)](../noaa/ndbc-standard-meteorological.md): the yearly station files, the 19 columns and their library names, the two parsers and the analysis helpers
+- [NOAA CO-OPS tides and currents](../noaa/coops-tides-and-currents.md): the data and metadata endpoints, the source register record, the water-level, current and prediction parsers, and the current-unit question
 
 ## Cross-references
 
