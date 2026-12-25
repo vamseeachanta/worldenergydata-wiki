@@ -102,3 +102,13 @@ def test_noaa_ndbc_standard_meteorological_page_is_published_and_linked(tmp_path
     assert 'class="badges"' in html and 'class="data-limits"' in html
     assert "WVHT" in html and "DPD" in html and "parse_standard_archive" in html
     assert 'href="noaa-ndbc-standard-meteorological.html"' in (tmp_path / "noaa.html").read_text(encoding="utf-8")
+
+
+def test_noaa_coops_page_is_published_and_linked(tmp_path):
+    page = ROOT / "wiki/noaa/coops-tides-and-currents.md"
+    assert build_pages.published_pages()["noaa-coops-tides-and-currents.html"] == page
+    build_pages.build(tmp_path)
+    html = (tmp_path / "noaa-coops-tides-and-currents.html").read_text(encoding="utf-8")
+    assert 'class="badges"' in html and 'class="data-limits"' in html
+    assert "datagetter" in html and "COOPSClient" in html and "cm/s" in html
+    assert 'href="noaa-coops-tides-and-currents.html"' in (tmp_path / "noaa.html").read_text(encoding="utf-8")
