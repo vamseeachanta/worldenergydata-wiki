@@ -1,0 +1,37 @@
+"""Dataset pages under wiki/<domain>/ are built and linked (issue #10)."""
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_pages
+
+REQUIRED = {"title", "tags", "added", "last_updated", "domain", "source_authority", "visibility",
+            "license", "contribution_status", "last_license_check", "sources"}
+DATASET_PAGES = sorted(p for p in (ROOT / "wiki").glob("*/*.md") if p.name != "index.md")
+
+
+def test_bsee_production_page_is_published():
+    assert build_pages.published_pages()["bsee-production.html"] == ROOT / "wiki/bsee/production.md"
+
+
+def test_dataset_page_links_rewrite_to_built_names():
+    assert build_pages._md_link_rewrite("../bsee/production.md") == "bsee-production.html"
+    assert build_pages._md_link_rewrite("wiki/bsee/production.md#columns") == "bsee-production.html#columns"
+    assert build_pages._md_link_rewrite("../mms/index.md") == "mms.html"
+
+
+def test_dataset_pages_carry_the_page_contract():
+    assert DATASET_PAGES
+    for page in DATASET_PAGES:
+        meta, _ = build_pages.split_frontmatter(page.read_text(encoding="utf-8"))
+        assert REQUIRED <= set(meta), f"{page}: missing {REQUIRED - set(meta)}"
+        assert meta["domain"] == page.parent.name
+        assert meta["visibility"] == "public-federal-data"
+
+
+def test_build_writes_dataset_pages_with_disclosures(tmp_path):
+    build_pages.build(tmp_path)
+    html = (tmp_path / "bsee-production.html").read_text(encoding="utf-8")
+    assert 'class="badges"' in html and 'class="data-limits"' in html
+    assert 'href="bsee-production.html"' in (tmp_path / "bsee.html").read_text(encoding="utf-8")
