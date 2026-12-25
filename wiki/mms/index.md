@@ -43,7 +43,7 @@ US federal government work, 17 USC §105. Pre-dissolution material retains feder
 
 ## Pages
 
-(none yet — scaffolded 2026-05-20; mostly legacy / historical material with low expected ingest cadence)
+(none yet. MMS material is legacy and historical, and new pages are expected to be rare.)
 
 ## Cross-references
 

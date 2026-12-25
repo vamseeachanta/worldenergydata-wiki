@@ -141,3 +141,16 @@ def test_bsee_wells_page_is_published_and_linked(tmp_path):
     assert "mv_boreholes_all" in html and "mv_war_main" in html
     assert "mv_eor_mainquery" in html and "mv_apm_main" in html and "mv_apd_main_all" in html
     assert 'href="bsee-wells.html"' in (tmp_path / "bsee.html").read_text(encoding="utf-8")
+
+
+def test_readme_lists_every_published_page():
+    """README's page list follows the wiki: every agency and dataset page is linked (issue #10)."""
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "one page per agency" not in readme
+    for page in sorted((ROOT / "wiki").glob("*/*.md")):
+        assert f"]({page.relative_to(ROOT).as_posix()})" in readme, f"README does not link {page}"
+
+
+def test_mms_page_has_no_scaffold_wording():
+    text = (ROOT / "wiki/mms/index.md").read_text(encoding="utf-8")
+    assert "scaffolded" not in text
