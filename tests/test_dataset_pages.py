@@ -154,3 +154,17 @@ def test_readme_lists_every_published_page():
 def test_mms_page_has_no_scaffold_wording():
     text = (ROOT / "wiki/mms/index.md").read_text(encoding="utf-8")
     assert "scaffolded" not in text
+
+
+def test_bsee_wells_page_traces_the_eor_and_apm_readers():
+    """The wells page names the library code that reads the EOR and APM tables (issue #10)."""
+    text = (ROOT / "wiki/bsee/wells.md").read_text(encoding="utf-8")
+    assert "was not traced" not in text
+    # EOR: completion/intervention characterisation selects four members and checks their key fields.
+    assert "completion_intervention.activity.read_archive" in text
+    for field in ("SN_EOR", "EOR_OPERATION_CD", "BOREHOLE_STAT_DT", "SN_EOR_FK", "SN_EOR_WELL_COMP"):
+        assert f"`{field}`" in text, field
+    # APM: the jack-up release reads the rig view only.
+    assert "scripts/bsee/build_jackup_activity.py" in text
+    for field in ("RIG_ID_NUM", "RIG_NAME", "RIG_TYPE_CODE"):
+        assert f"`{field}`" in text, field
