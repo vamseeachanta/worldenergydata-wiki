@@ -8,7 +8,7 @@ This repository holds the written pages only. The Python library
 
 ## Pages
 
-There is one page per agency. Each page gives the data the agency publishes, what the library covers, and the sources.
+Each agency has an index page. It gives the data the agency publishes, what the library covers, and the sources.
 
 | Page | Agency |
 |---|---|
@@ -16,6 +16,15 @@ There is one page per agency. Each page gives the data the agency publishes, wha
 | [NOAA](wiki/noaa/index.md) | National Oceanic and Atmospheric Administration, Department of Commerce |
 | [USGS](wiki/usgs/index.md) | US Geological Survey, Department of the Interior |
 | [MMS](wiki/mms/index.md) | Minerals Management Service. It was reorganized in 2010 and 2011 into BSEE, BOEM and ONRR. |
+
+A dataset page describes one dataset: its files or service, the fields the library reads, and the record key.
+MMS has no dataset page.
+
+| Agency | Dataset pages |
+|---|---|
+| BSEE | [production](wiki/bsee/production.md), [platform structures](wiki/bsee/platform-structures.md), [pipelines](wiki/bsee/pipelines.md), [deepwater permitted structures](wiki/bsee/permitted-structures.md), [wells](wiki/bsee/wells.md), [incidents and INCs](wiki/bsee/incidents.md), [deepwater qualified fields](wiki/bsee/deepwater-qualified-fields.md) |
+| NOAA | [NDBC standard meteorological archive](wiki/noaa/ndbc-standard-meteorological.md), [CO-OPS tides and currents](wiki/noaa/coops-tides-and-currents.md), [NCEI Coastal Relief Model](wiki/noaa/ncei-coastal-relief-model.md) |
+| USGS | [earthquake events](wiki/usgs/earthquake-events.md), [3DEP elevation](wiki/usgs/3dep-elevation.md) |
 
 ## Build and test
 
