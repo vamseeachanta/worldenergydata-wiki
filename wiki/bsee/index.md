@@ -44,6 +44,7 @@ Verified 2026-12-18: the [BSEE disclaimer](https://www.bsee.gov/site-page/discla
 - [BSEE platform structures (PlatStruc raw data)](../bsee/platform-structures.md): the eight tables, the structure fields in the library schema, the record key and the host-type groups
 - [BSEE pipelines (PipePerm and PipeLoc raw data)](../bsee/pipelines.md): the two files, the segment and location fields the library requires, and the segment key
 - [BSEE deepwater permitted structures (PermStruc raw data)](../bsee/permitted-structures.md): the two tables, the structure fields in the library schema and the subsea-borehole join
+- [BSEE incident investigations and incidents of non-compliance (IncInv and INCS raw data)](../bsee/incidents.md): the two files, the fields the library reads, the investigation key and its checks, and how INC counts are kept
 
 ## Cross-references
 

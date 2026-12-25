@@ -71,3 +71,12 @@ def test_bsee_permitted_structures_page_is_published_and_linked(tmp_path):
     assert 'class="badges"' in html and 'class="data-limits"' in html
     assert "mv_perm_platforms" in html and "mv_subsea_boreholes" in html
     assert 'href="bsee-permitted-structures.html"' in (tmp_path / "bsee.html").read_text(encoding="utf-8")
+
+
+def test_bsee_incidents_page_is_published_and_linked(tmp_path):
+    assert build_pages.published_pages()["bsee-incidents.html"] == ROOT / "wiki/bsee/incidents.md"
+    build_pages.build(tmp_path)
+    html = (tmp_path / "bsee-incidents.html").read_text(encoding="utf-8")
+    assert 'class="badges"' in html and 'class="data-limits"' in html
+    assert "mv_acc_investigations" in html and "mv_incs_by_oper" in html
+    assert 'href="bsee-incidents.html"' in (tmp_path / "bsee.html").read_text(encoding="utf-8")
