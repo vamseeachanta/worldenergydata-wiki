@@ -80,3 +80,13 @@ def test_bsee_incidents_page_is_published_and_linked(tmp_path):
     assert 'class="badges"' in html and 'class="data-limits"' in html
     assert "mv_acc_investigations" in html and "mv_incs_by_oper" in html
     assert 'href="bsee-incidents.html"' in (tmp_path / "bsee.html").read_text(encoding="utf-8")
+
+
+def test_bsee_deepwater_qualified_fields_page_is_published_and_linked(tmp_path):
+    assert (build_pages.published_pages()["bsee-deepwater-qualified-fields.html"]
+            == ROOT / "wiki/bsee/deepwater-qualified-fields.md")
+    build_pages.build(tmp_path)
+    html = (tmp_path / "bsee-deepwater-qualified-fields.html").read_text(encoding="utf-8")
+    assert 'class="badges"' in html and 'class="data-limits"' in html
+    assert "mv_deep_water_field_leases" in html and "FLD_AVG_WTR_DPTH" in html
+    assert 'href="bsee-deepwater-qualified-fields.html"' in (tmp_path / "bsee.html").read_text(encoding="utf-8")
