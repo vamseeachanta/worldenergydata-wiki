@@ -35,3 +35,12 @@ def test_build_writes_dataset_pages_with_disclosures(tmp_path):
     html = (tmp_path / "bsee-production.html").read_text(encoding="utf-8")
     assert 'class="badges"' in html and 'class="data-limits"' in html
     assert 'href="bsee-production.html"' in (tmp_path / "bsee.html").read_text(encoding="utf-8")
+
+
+def test_bsee_platform_structures_page_is_published_and_linked(tmp_path):
+    assert (build_pages.published_pages()["bsee-platform-structures.html"]
+            == ROOT / "wiki/bsee/platform-structures.md")
+    build_pages.build(tmp_path)
+    html = (tmp_path / "bsee-platform-structures.html").read_text(encoding="utf-8")
+    assert 'class="badges"' in html and 'class="data-limits"' in html
+    assert 'href="bsee-platform-structures.html"' in (tmp_path / "bsee.html").read_text(encoding="utf-8")
