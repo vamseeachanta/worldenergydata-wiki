@@ -44,3 +44,12 @@ def test_bsee_platform_structures_page_is_published_and_linked(tmp_path):
     html = (tmp_path / "bsee-platform-structures.html").read_text(encoding="utf-8")
     assert 'class="badges"' in html and 'class="data-limits"' in html
     assert 'href="bsee-platform-structures.html"' in (tmp_path / "bsee.html").read_text(encoding="utf-8")
+
+
+def test_bsee_pipelines_page_is_published_and_linked(tmp_path):
+    assert build_pages.published_pages()["bsee-pipelines.html"] == ROOT / "wiki/bsee/pipelines.md"
+    build_pages.build(tmp_path)
+    html = (tmp_path / "bsee-pipelines.html").read_text(encoding="utf-8")
+    assert 'class="badges"' in html and 'class="data-limits"' in html
+    assert "mv_pipeperm_segments" in html and "mv_pipelinelocation" in html
+    assert 'href="bsee-pipelines.html"' in (tmp_path / "bsee.html").read_text(encoding="utf-8")
