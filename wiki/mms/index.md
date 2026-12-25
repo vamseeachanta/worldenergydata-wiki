@@ -2,7 +2,7 @@
 title: "MMS — Minerals Management Service (legacy, reorganized 2010–2011)"
 tags: [mms, regulator, offshore, oil-gas, public-domain, legacy]
 added: 2026-05-20
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 domain: mms
 source_authority: "Minerals Management Service (US DOI, reorganized 2010–2011)"
 visibility: public-federal-data
@@ -11,6 +11,7 @@ contribution_status: us_federal_only
 last_license_check: 2026-12-18
 sources:
   - https://www.bsee.gov/about-bsee/our-organization/organizational-history
+  - https://uscode.house.gov/view.xhtml?req=%28title:17%20section:105%20edition:prelim%29
 ---
 
 # MMS — Minerals Management Service (legacy)
@@ -29,7 +30,7 @@ For post-2010 material, route to the relevant successor agency (BSEE pages live 
 
 ## Data corpus scope (pre-2010)
 
-Legacy MMS publications, technical reports, Notices to Lessees (NTLs), and Minerals Revenue Management reports retain their public-domain status under 17 USC §105. Specific corpus:
+Legacy MMS publications, technical reports, Notices to Lessees (NTLs), and Minerals Revenue Management reports retain their public-domain status under [17 USC §105](https://uscode.house.gov/view.xhtml?req=%28title:17%20section:105%20edition:prelim%29). Specific corpus:
 
 - Notices to Lessees and Operators (NTL series, all years through 2010)
 - Outer Continental Shelf Reports (resource assessments, leasing summaries)

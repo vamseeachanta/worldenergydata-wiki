@@ -2,7 +2,7 @@
 title: "BSEE — Bureau of Safety and Environmental Enforcement"
 tags: [bsee, regulator, offshore, oil-gas, public-domain]
 added: 2026-05-20
-last_updated: 2026-12-18
+last_updated: 2026-12-25
 domain: bsee
 source_authority: "Bureau of Safety and Environmental Enforcement (US DOI)"
 visibility: public-federal-data
@@ -13,6 +13,7 @@ sources:
   - https://www.data.bsee.gov/
   - https://www.bsee.gov/site-page/disclaimer
   - https://www.bsee.gov/about-bsee/our-organization/organizational-history
+  - https://uscode.house.gov/view.xhtml?req=%28title:17%20section:105%20edition:prelim%29
 ---
 
 # BSEE — Bureau of Safety and Environmental Enforcement
@@ -35,7 +36,7 @@ The library wrapper is `worldenergydata.bsee.api` — `ProductionQuery`, `WellsQ
 
 ## Public-domain status
 
-Verified 2026-12-18: the [BSEE disclaimer](https://www.bsee.gov/site-page/disclaimer) (linked from the data.bsee.gov footer) states "Information presented on this website is considered public information and may be distributed or copied." US federal government work, 17 USC §105. Stamp `last_license_check` on every derived page; quarterly audit per [#429](https://github.com/vamseeachanta/worldenergydata/issues/429).
+Verified 2026-12-18: the [BSEE disclaimer](https://www.bsee.gov/site-page/disclaimer) (linked from the data.bsee.gov footer) states "Information presented on this website is considered public information and may be distributed or copied." US federal government work, [17 USC §105](https://uscode.house.gov/view.xhtml?req=%28title:17%20section:105%20edition:prelim%29). Stamp `last_license_check` on every derived page.
 
 ## Pages
 
