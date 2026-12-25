@@ -122,3 +122,12 @@ def test_noaa_ncei_coastal_relief_page_is_published_and_linked(tmp_path):
     assert 'class="badges"' in html and 'class="data-limits"' in html
     assert "plan_crm_subset" in html and "max_cells" in html and "crm_vol3" in html
     assert 'href="noaa-ncei-coastal-relief-model.html"' in (tmp_path / "noaa.html").read_text(encoding="utf-8")
+
+
+def test_usgs_3dep_elevation_page_is_published_and_linked(tmp_path):
+    assert build_pages.published_pages()["usgs-3dep-elevation.html"] == ROOT / "wiki/usgs/3dep-elevation.md"
+    build_pages.build(tmp_path)
+    html = (tmp_path / "usgs-3dep-elevation.html").read_text(encoding="utf-8")
+    assert 'class="badges"' in html and 'class="data-limits"' in html
+    assert "fetch_dem" in html and "find_dem_tiles" in html and "download_dem_tile" in html
+    assert 'href="usgs-3dep-elevation.html"' in (tmp_path / "usgs.html").read_text(encoding="utf-8")
