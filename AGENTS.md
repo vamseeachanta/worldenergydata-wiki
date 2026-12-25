@@ -5,6 +5,15 @@ the dataset catalogue are in the companion library, [worldenergydata](https://gi
 
 The 10 harness rules apply: fleet-ops `harness/AGENTS.md`. The rules below are for this repository only.
 
+## Objective
+
+What each public dataset and field means, for users and their AI.
+
+- Serves: Reach; Fast, clean flow
+- Measure: Datasets documented / datasets used by tools.
+- Ecosystem objective: watch real-world work, help with the Deckhand MCP, reach people, do the work, offer paid support, and improve every cycle.
+- Seamless rule: each repository states what it hands to the next layer and one measure. Work that moves neither this repository's measure nor an ecosystem objective's measure waits.
+
 ## Layout
 
 | Path | Content |
