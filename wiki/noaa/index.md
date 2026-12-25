@@ -37,7 +37,7 @@ Verified 2026-12-18: the [NWS disclaimer](https://www.weather.gov/disclaimer) (N
 
 ## Pages
 
-(none yet — scaffolded 2026-05-20)
+- [NOAA NDBC standard meteorological archive (stdmet yearly files)](../noaa/ndbc-standard-meteorological.md): the yearly station files, the 19 columns and their library names, the two parsers and the analysis helpers
 
 ## Cross-references
 
