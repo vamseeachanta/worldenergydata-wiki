@@ -74,6 +74,10 @@ def _md_link_rewrite(url: str) -> str:
     m = re.search(r"(?:^|/)([a-z]+)/index\.md(#.*)?$", url)
     if m:
         return f"{m.group(1)}.html{m.group(2) or ''}"
+    # wiki/<domain>/<page>.md or ../<domain>/<page>.md -> <domain>-<page>.html
+    m = re.search(r"(?:^|/)([a-z]+)/([a-z0-9-]+)\.md(#.*)?$", url)
+    if m:
+        return f"{m.group(1)}-{m.group(2)}.html{m.group(3) or ''}"
     return url
 
 
@@ -204,10 +208,14 @@ def provenance(meta: dict) -> str:
 
 def published_pages() -> dict[str, Path | None]:
     """The builder's complete page inventory; the landing page has no source file."""
-    return {"index.html": None, **{
-        f"{domain}.html": WIKI / domain / "index.md"
-        for domain in DOMAINS if (WIKI / domain / "index.md").exists()
-    }}
+    pages: dict[str, Path | None] = {"index.html": None}
+    for domain in DOMAINS:
+        if (WIKI / domain / "index.md").exists():
+            pages[f"{domain}.html"] = WIKI / domain / "index.md"
+        for src in sorted((WIKI / domain).glob("*.md")):
+            if src.name != "index.md":
+                pages[f"{domain}-{src.stem}.html"] = src
+    return pages
 
 
 def data_limits() -> str:
@@ -232,8 +240,9 @@ def build(output: Path | None = None):
         title = meta.get("title", d.upper())
         page_body = badges(meta) + provenance(meta) + data_limits() + f'<div class="content">{md_to_html(body)}</div>'
         (output / page).write_text(shell(str(title), page_body), encoding="utf-8")
-        landing_disclosures.append(badges(meta) + provenance(meta))
-        built.append(d)
+        if src.name == "index.md":
+            landing_disclosures.append(badges(meta) + provenance(meta))
+            built.append(d)
 
     # Landing
     cards = "".join(

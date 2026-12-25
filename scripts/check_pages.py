@@ -41,9 +41,11 @@ def page_expectations() -> dict[str, dict[str, list[str]]]:
         page: {field: [str(meta[field])] if meta.get(field) else [] for field in FIELDS}
         for page, meta in metadata.items()
     }
+    # The landing page shows the badges of the domain index pages only.
+    landing = [meta for page, meta in metadata.items() if inventory[page].name == "index.md"]
     expectations["index.html"] = {
-        field: sorted({str(meta[field]) for meta in metadata.values() if meta.get(field)})
-        if metadata and all(meta.get(field) for meta in metadata.values()) else []
+        field: sorted({str(meta[field]) for meta in landing if meta.get(field)})
+        if landing and all(meta.get(field) for meta in landing) else []
         for field in FIELDS
     }
     return {page: expectations[page] for page in inventory}

@@ -40,7 +40,7 @@ Verified 2026-12-18: the [BSEE disclaimer](https://www.bsee.gov/site-page/discla
 
 ## Pages
 
-(none yet — scaffolded 2026-05-20; first derived pages spawn via `worldenergydata` library work)
+- [BSEE production (OGOR-A raw data)](../bsee/production.md): the file, its 19 columns as the library reads them, and the record key
 
 ## Cross-references
 
