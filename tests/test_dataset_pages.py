@@ -131,3 +131,13 @@ def test_usgs_3dep_elevation_page_is_published_and_linked(tmp_path):
     assert 'class="badges"' in html and 'class="data-limits"' in html
     assert "fetch_dem" in html and "find_dem_tiles" in html and "download_dem_tile" in html
     assert 'href="usgs-3dep-elevation.html"' in (tmp_path / "usgs.html").read_text(encoding="utf-8")
+
+
+def test_bsee_wells_page_is_published_and_linked(tmp_path):
+    assert build_pages.published_pages()["bsee-wells.html"] == ROOT / "wiki/bsee/wells.md"
+    build_pages.build(tmp_path)
+    html = (tmp_path / "bsee-wells.html").read_text(encoding="utf-8")
+    assert 'class="badges"' in html and 'class="data-limits"' in html
+    assert "mv_boreholes_all" in html and "mv_war_main" in html
+    assert "mv_eor_mainquery" in html and "mv_apm_main" in html and "mv_apd_main_all" in html
+    assert 'href="bsee-wells.html"' in (tmp_path / "bsee.html").read_text(encoding="utf-8")
