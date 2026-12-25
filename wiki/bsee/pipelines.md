@@ -70,7 +70,7 @@ A pipeline segment is identified by `SEGMENT_NUM` in both files. The decommissio
 ## Limits
 
 - This page describes the files and how the library reads them. It publishes no segment or pipeline counts.
-- The right-of-way descriptions (`RowDescRawData.zip`, table `mv_rowdescriptions`) and the deepwater permitted structures (`PermStrucRawData.zip`) are separate files and are not described here.
+- The right-of-way descriptions (`RowDescRawData.zip`, table `mv_rowdescriptions`) and the deepwater permitted structures (`PermStrucRawData.zip`, [its page](../bsee/permitted-structures.md)) are separate files.
 
 ## Cross-references
 
