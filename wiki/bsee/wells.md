@@ -69,12 +69,14 @@ The reader caches the download for up to 30 days. BSEE's own field definitions, 
 
 - Well activity: the WAR reader (`worldenergydata.bsee.data.loaders.block.war_data`) reads `mv_war_main`. The rig-day, intervention-demand and completion-activity analyses under `worldenergydata.bsee.analysis` use it.
 - Per-well records: the well loader (`worldenergydata.bsee.data.loaders.api.well`) merges its well tables on `API_WELL_NUMBER`, the same key the borehole reader normalises.
+- End of operations reports: the completion and intervention characterisation (`scripts/reporting/build_completion_intervention.py`, criteria in `config/analysis/bsee/completion_intervention.json`) reads four EOR members through `worldenergydata.bsee.analysis.completion_intervention.activity.read_archive`: `mv_eor_mainquery`, `mv_eor_completions`, `mv_eor_operationcodes` and `mv_eor_compstatcodes`. `read_archive` copies only the named members out of the archive and parses them with the library's in-memory ZIP processor. Before analysis, the run checks that `mv_eor_mainquery` has `SN_EOR`, `API_WELL_NUMBER`, `EOR_OPERATION_CD` and `BOREHOLE_STAT_DT`, and that `mv_eor_completions` has `SN_EOR_FK` and `SN_EOR_WELL_COMP`. It counts EOR records per well and flags workovers by `EOR_OPERATION_CD`; the two code tables are written to the report as the operation and completion-status vocabularies, sorted by `VALUE`. The other nine EOR members are pinned but not read by the library.
+- Applications for permit to modify: the jack-up and liftboat activity release (`scripts/bsee/build_jackup_activity.py`) reads one APM member, `mv_apm_rig_view`, and keeps `RIG_ID_NUM`, `RIG_NAME` and `RIG_TYPE_CODE`. Each WAR report's rig name (`mv_war_main`) is matched to it after edge trimming and case folding; a report is kept only when exactly one rig matches and its type is `JU` (jack-up) or `LB` (liftboat), and is otherwise excluded with a recorded reason. The other APM members are pinned but not read by the library. The legacy module configuration (`base_configs/modules/bsee/bsee.yml`) has an `apm` key, but its paths are the APD folders and its column list is an APD field list; it does not read `eWellAPMRawData.zip`.
 - The raw files are fetched from BSEE and kept outside Git.
 
 ## Limits
 
 - This page describes the files and how the library reads them. It publishes no well, borehole or permit values.
-- The EOR and APM tables are pinned but not described field by field here, and the library reader for each of them was not traced for this page.
+- The EOR and APM tables are pinned but not described field by field here. The fields named under Use are the ones the library code checks or keeps (worldenergydata `main` at `bebb83dd`); their definitions and code values were not read from BSEE.
 - BSEE's field definitions, units and code lists for these files were not read. www.data.bsee.gov was not reachable from the environment that wrote this page.
 
 ## Cross-references
