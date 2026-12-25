@@ -29,7 +29,7 @@ US Department of the Interior agency providing geological, hydrological, biologi
 Library coverage in worldenergydata:
 
 - Earthquake events: `worldenergydata.safety_analysis.geohazard.usgs` — bounded queries to the [USGS FDSN event service](https://earthquake.usgs.gov/fdsnws/event/1/)
-- Elevation: USGS 3DEP DEM, listed under `terrain` in the source registry (fetched on demand, not stored)
+- Elevation: USGS 3DEP DEMs, `worldenergydata.field_development.terrain`: clips from the 3DEP dynamic image service, and staged 1-degree tiles found through the TNM Access API (fetched on demand, not stored)
 
 Resource assessments, mineral economics and NWIS have no library wrapper yet.
 
@@ -42,6 +42,7 @@ Verified 2026-12-18: the [USGS copyrights and credits page](https://www.usgs.gov
 ## Pages
 
 - [USGS earthquake events (FDSN event service)](../usgs/earthquake-events.md): the service, the two queries, the event fields, the refusals and the provenance manifest
+- [USGS 3DEP elevation (dynamic image service and staged tiles)](../usgs/3dep-elevation.md): the clip and tile routes, their request parameters, the refusals and the download receipt
 
 ## Cross-references
 
