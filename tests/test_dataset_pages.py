@@ -53,3 +53,12 @@ def test_bsee_pipelines_page_is_published_and_linked(tmp_path):
     assert 'class="badges"' in html and 'class="data-limits"' in html
     assert "mv_pipeperm_segments" in html and "mv_pipelinelocation" in html
     assert 'href="bsee-pipelines.html"' in (tmp_path / "bsee.html").read_text(encoding="utf-8")
+
+
+def test_usgs_earthquake_events_page_is_published_and_linked(tmp_path):
+    assert build_pages.published_pages()["usgs-earthquake-events.html"] == ROOT / "wiki/usgs/earthquake-events.md"
+    build_pages.build(tmp_path)
+    html = (tmp_path / "usgs-earthquake-events.html").read_text(encoding="utf-8")
+    assert 'class="badges"' in html and 'class="data-limits"' in html
+    assert "fdsnws/event/1" in html and "query_radius" in html
+    assert 'href="usgs-earthquake-events.html"' in (tmp_path / "usgs.html").read_text(encoding="utf-8")

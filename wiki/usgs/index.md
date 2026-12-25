@@ -41,7 +41,7 @@ Verified 2026-12-18: the [USGS copyrights and credits page](https://www.usgs.gov
 
 ## Pages
 
-(none yet — scaffolded 2026-05-20)
+- [USGS earthquake events (FDSN event service)](../usgs/earthquake-events.md): the service, the two queries, the event fields, the refusals and the provenance manifest
 
 ## Cross-references
 
