@@ -1,3 +1,4 @@
 
 # Built static Pages output (regenerated in CI from wiki/)
 public/
+__pycache__/
