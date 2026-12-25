@@ -41,6 +41,7 @@ Verified 2026-12-18: the [BSEE disclaimer](https://www.bsee.gov/site-page/discla
 ## Pages
 
 - [BSEE production (OGOR-A raw data)](../bsee/production.md): the file, its 19 columns as the library reads them, and the record key
+- [BSEE platform structures (PlatStruc raw data)](../bsee/platform-structures.md): the eight tables, the structure fields in the library schema, the record key and the host-type groups
 
 ## Cross-references
 
