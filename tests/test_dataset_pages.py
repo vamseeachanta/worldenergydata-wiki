@@ -90,3 +90,15 @@ def test_bsee_deepwater_qualified_fields_page_is_published_and_linked(tmp_path):
     assert 'class="badges"' in html and 'class="data-limits"' in html
     assert "mv_deep_water_field_leases" in html and "FLD_AVG_WTR_DPTH" in html
     assert 'href="bsee-deepwater-qualified-fields.html"' in (tmp_path / "bsee.html").read_text(encoding="utf-8")
+
+
+def test_noaa_ndbc_standard_meteorological_page_is_published_and_linked(tmp_path):
+    page = ROOT / "wiki/noaa/ndbc-standard-meteorological.md"
+    assert build_pages.published_pages()["noaa-ndbc-standard-meteorological.html"] == page
+    meta, _ = build_pages.split_frontmatter(page.read_text(encoding="utf-8"))
+    assert meta["contribution_status"] == "mixed_private_contributors"
+    build_pages.build(tmp_path)
+    html = (tmp_path / "noaa-ndbc-standard-meteorological.html").read_text(encoding="utf-8")
+    assert 'class="badges"' in html and 'class="data-limits"' in html
+    assert "WVHT" in html and "DPD" in html and "parse_standard_archive" in html
+    assert 'href="noaa-ndbc-standard-meteorological.html"' in (tmp_path / "noaa.html").read_text(encoding="utf-8")
