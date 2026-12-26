@@ -263,3 +263,14 @@ def test_usgs_3dep_page_states_publisher_resolution_coverage_and_datum():
                    "`USGS_13_n22w158_20250611`", "`USGS_13_s14w171_20130911`",
                    "realised datum of the island-area source data is not established"):
         assert phrase in body, phrase
+
+
+def test_noaa_crm_page_states_the_mixed_datums_of_the_older_volumes():
+    """NCEI product page FAQ: pre-2013 CRMs keep each source's vertical datum (issue #10)."""
+    meta, body = build_pages.split_frontmatter(
+        (ROOT / "wiki/noaa/ncei-coastal-relief-model.md").read_text(encoding="utf-8"))
+    assert "https://www.ncei.noaa.gov/products/coastal-relief-model" in meta["sources"]
+    for phrase in ("not converted to a common vertical datum", "MLLW", "MLW", "NAVD 88",
+                   "NGVD 29"):
+        assert phrase in body, phrase
+    assert "is not tied to a named tidal datum" not in body
