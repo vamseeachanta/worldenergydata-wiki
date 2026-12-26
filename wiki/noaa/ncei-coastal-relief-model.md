@@ -11,6 +11,7 @@ contribution_status: us_federal_only
 last_license_check: 2026-07-10
 sources:
   - https://www.ngdc.noaa.gov/mgg/coastal/crm.html
+  - https://www.ncei.noaa.gov/products/coastal-relief-model
   - https://www.ngdc.noaa.gov/thredds/catalog/crm/catalog.xml
   - https://www.ngdc.noaa.gov/thredds/dodsC/crm/crm_vol3.nc.dds
   - https://www.ngdc.noaa.gov/thredds/dodsC/crm/crm_vol3.nc.das
@@ -100,7 +101,7 @@ The library's own guide is `docs/data-sources/terrain/noaa-coastal-relief.md`. I
 
 - This page describes the endpoints and the library's reader. It publishes no elevations, depths, contours or design values.
 - The library records no per-volume resolution, datum, sign or units; Tables 1 and 2 hold the values read on 26 December 2026. A receipt does not qualify datum, sign, units or engineering suitability. The library reads only the older 3 arc-second `crm/` files, not the current 1 arc-second volumes.
-- "Sea Level" on the product page is not tied to a named tidal datum or epoch for the older volumes; which sea level it is is not established. The vertical datum of `crm/crm_vol7.nc` and `crm/crm_vol8.nc` is not established: neither the product page nor their `.das` states one.
+- "Sea Level" in Table 1 is not one datum. The NCEI product page FAQ (read 26 December 2026) states that the source data of the pre-2013 CRMs were not converted to a common vertical datum, because the 3 arc-second cell gives a vertical uncertainty above 1 m. Bathymetry keeps its source datum, mean lower low water (MLLW) or mean low water (MLW). Topography keeps NAVD 88 or NGVD 29. One vertical-datum transformation therefore does not apply to a whole older volume. Which datum applies at a given cell is not recorded in the `.das`. The vertical datum of `crm/crm_vol7.nc` and `crm/crm_vol8.nc` is not established: neither the product page nor their `.das` states one.
 - Volume coverage beyond the recorded notes (volume 3: Florida and eastern Gulf of Mexico; volumes 3 to 5: Gulf of Mexico coast) is not recorded in the library.
 - The `.dds` axis lengths in the library guide (13,201 rows and 10,801 columns for `crm_vol3`, accessed 19 October 2026) match the 26 December 2026 read; the library does not check them on every run.
 - The library's verification and licence check date from 10 July 2026. The product page and catalogs were re-read on 26 December 2026 for Tables 1 and 2 only; the licence was not re-checked.
