@@ -274,3 +274,24 @@ def test_noaa_crm_page_states_the_mixed_datums_of_the_older_volumes():
                    "NGVD 29"):
         assert phrase in body, phrase
     assert "is not tied to a named tidal datum" not in body
+
+
+def test_bsee_wells_page_states_borehole_field_definitions_and_codes():
+    """Borehole field definitions and code lists re-read from the BSEE Data Center (issue #10)."""
+    meta, body = build_pages.split_frontmatter(
+        (ROOT / "wiki/bsee/wells.md").read_text(encoding="utf-8"))
+    for url in ("https://www.data.bsee.gov/Main/HtmlPage.aspx?page=borehole",
+                "https://www.data.bsee.gov/Main/HtmlPage.aspx?page=boreholeFields"):
+        assert url in meta["sources"], url
+    assert "BSEE's own field definitions, depth units and code lists were not read for this page." not in body
+    for phrase in (
+            # Field Definitions for Boreholes: units as BSEE states them, and those it leaves out.
+            "Field Definitions for Boreholes", "from the rig kelly bushing to the mean sea level",
+            "`WELL_BORE_TVD`", "in feet", "states no unit for", "API Bulletin D12A",
+            # boreholeFields code lists.
+            "`C` Core Test", "`S` Strat Test", "`VCW` Volume Chamber Well", "`TA` Temporarily Abandoned",
+            "`BP` Bypass", "`CT` Core Test Well",
+            # Delimited file of 26 Dec 2026 against the definitions page.
+            "26 columns", "`CASING_CUT_CODE`", "`UNDWTR_COMP_STUB`", "`REGION_CODE`",
+            "74a76c3f…18a966be"):
+        assert phrase in body, phrase

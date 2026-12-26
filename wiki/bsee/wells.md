@@ -2,7 +2,7 @@
 title: "BSEE wells (Borehole, eWell WAR, EOR and APM, and APD raw data)"
 tags: [bsee, wells, boreholes, war, eor, apm, apd, dataset]
 added: 2026-12-25
-last_updated: 2026-12-25
+last_updated: 2026-12-26
 domain: bsee
 source_authority: "Bureau of Safety and Environmental Enforcement (US DOI)"
 visibility: public-federal-data
@@ -16,6 +16,8 @@ sources:
   - https://www.data.bsee.gov/Well/Files/eWellAPMRawData.zip
   - https://www.data.bsee.gov/Well/Files/APDRawData.zip
   - https://www.data.bsee.gov/Main/RawData.aspx
+  - https://www.data.bsee.gov/Main/HtmlPage.aspx?page=borehole
+  - https://www.data.bsee.gov/Main/HtmlPage.aspx?page=boreholeFields
   - https://www.bsee.gov/site-page/disclaimer
 ---
 
@@ -63,7 +65,37 @@ The borehole reader (`worldenergydata.bsee.data.loaders.well.borehole_acquirer`)
 | `BOREHOLE_STAT_CD`, `WELL_TYPE_CODE` | borehole status and well type codes |
 | `SURF_LATITUDE`, `SURF_LONGITUDE`, `BOTM_LATITUDE`, `BOTM_LONGITUDE` | surface and bottom-hole positions |
 
-The reader caches the download for up to 30 days. BSEE's own field definitions, depth units and code lists were not read for this page.
+The reader caches the download for up to 30 days.
+
+### BSEE field definitions and code lists
+
+BSEE's [Field Definitions for Boreholes](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=borehole) page and its [code list page](https://www.data.bsee.gov/Main/HtmlPage.aspx?page=boreholeFields) were read on 26 Dec 2026. The definitions page describes the fixed-width dump by column alias (for example "BH Total MD", "True Vertical Depth"), not by the delimited column headers. The mapping below pairs an alias with a header by name only.
+
+| Delimited header | BSEE alias | BSEE definition, in short |
+|---|---|---|
+| `API_WELL_NUMBER` | API Well Number | 2-digit state code, 3-digit county code (pseudo codes offshore), 5-digit unique well code and, where it applies, a 2-digit sidetrack code, as defined in API Bulletin D12A |
+| `WELL_NAME_SUFFIX` | Well Name Suffix | extension that counts the new wellbores drilled |
+| `WELL_SPUD_DATE` | Spud Date | date the rig first begins boring into the earth's surface |
+| `RKB_ELEVATION` | RKB Elevation | distance in feet from the rig kelly bushing to the mean sea level |
+| `BH_TOTAL_MD` | BH Total MD | distance along the borehole axis from the rig kelly bushing to the maximum penetration |
+| `WELL_BORE_TVD` | True Vertical Depth | vertical distance from the rig kelly bushing to the maximum depth of the well, in feet |
+| `TOTAL_DEPTH_DATE` | Total Depth Date | date drilling reached the final total depth |
+| `BOREHOLE_STAT_DT` | Status Date | date the borehole status became effective |
+| `WELL_TYPE_CODE` | Type Code | final classification of the borehole by purpose of drilling |
+| `BOREHOLE_STAT_CD` | Status Code | conditions relating to the borehole |
+| `WATER_DEPTH` | Water Depth | depth of water from the water level to the mud line |
+| `SURF_LATITUDE`, `SURF_LONGITUDE`, `BOTM_LATITUDE`, `BOTM_LONGITUDE` | Surface and Bottom Latitude and Longitude | angles on the spheroid; for the bottom position a positive value denotes north or east |
+
+Units: BSEE gives feet for `RKB_ELEVATION` and `WELL_BORE_TVD` only. The definitions page states no unit for `BH_TOTAL_MD` and `WATER_DEPTH`, and no horizontal datum for the four coordinates. No `SURF_LONGITUDE` in the file of 26 Dec 2026 is positive, which is consistent with west longitude under the bottom-position sign rule; BSEE does not state that rule for the surface position.
+
+Code lists (boreholeFields page):
+
+- `WELL_TYPE_CODE`: `C` Core Test, `D` Development, `E` Exploratory, `N` Non-Operation, `O` Other, `R` Relief, `S` Strat Test.
+- `BOREHOLE_STAT_CD`: `APD` Application for Permit to Drill, `AST` Approved Sidetrack, `BP` Bypass, `CNL` cancelled after the APD or sundry was approved, `COM` Borehole Completed, `CT` Core Test Well, `DRL` Drilling Active, `DSI` Drilling Suspended, `PA` Permanently Abandoned, `ST` Borehole Side Tracked, `TA` Temporarily Abandoned (BSEE spells it "Abandonded"), `VCW` Volume Chamber Well.
+- Well class (fixed dump only): `DIR` Directional, `HOR` Horizontal, `SPK` Spoke, `SPL` Splitter, `STR` Straight Hole.
+- The API state and area list pairs each 5-digit code with a parish, county or OCS area, for example `60811` GC Green Canyon and `60817` MC Mississippi Canyon.
+
+The delimited file of 26 Dec 2026 (`BoreholeRawData.zip`, HTTP `Last-Modified` 26 Dec 2026 10:31:22 GMT, sha256 `74a76c3f…18a966be`) has 26 columns. Every `WELL_TYPE_CODE` value in it is on the type list, and every `BOREHOLE_STAT_CD` value is on the status list (`BP` and `CT` do not occur). The definitions page does not cover five of its columns: `WELL_TD_SS`, `WELL_BP_ST_KICKOFF_MD`, `CASING_CUT_CODE`, `UNDWTR_COMP_STUB` and `REGION_CODE`. Their meanings and codes are therefore not established. `COMPANY_NAME` stands in the delimited file where the fixed dump has Operator Number.
 
 ## Use
 
@@ -77,7 +109,8 @@ The reader caches the download for up to 30 days. BSEE's own field definitions, 
 
 - This page describes the files and how the library reads them. It publishes no well, borehole or permit values.
 - The EOR and APM tables are pinned but not described field by field here. The fields named under Use are the ones the library code checks or keeps (worldenergydata `main` at `bebb83dd`); their definitions and code values were not read from BSEE.
-- BSEE's field definitions, units and code lists for these files were not read. www.data.bsee.gov was not reachable from the environment that wrote this page.
+- BSEE's field definitions and code lists were read for the Borehole file only (26 Dec 2026). For the eWell and APD files they were not read.
+- The Borehole definitions describe the fixed-width dump. The delimited header names are paired with the aliases by name, not by a BSEE cross-walk.
 
 ## Cross-references
 
