@@ -3,5 +3,10 @@
     "revision": "1",
     "date": "2026-10-14",
     "change": "Record live disclosures and source corrections so deployment gaps can be checked after rebuilding."
+  },
+  {
+    "revision": "2",
+    "date": "2026-12-26",
+    "change": "Repeat the live check after the badge, provenance and data-limits builder and the dataset pages deployed (Refs #10)."
   }
 ]

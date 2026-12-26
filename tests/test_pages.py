@@ -158,3 +158,27 @@ def test_relative_domain_links_point_to_built_pages():
     assert build_pages._md_link_rewrite("../mms/index.md") == "mms.html"
     assert build_pages._md_link_rewrite("wiki/bsee/index.md#pages") == "bsee.html#pages"
     assert build_pages._md_link_rewrite("https://example.gov/a/index.md") == "https://example.gov/a/index.md"
+
+
+def _deployment_record(live_sha, local_sha):
+    page = {"page": "index.html", "http_status": 200, "passed": True, "provenance": True,
+            "data_limits": True, "retrieved_at": "2026-12-26T00:00:00Z",
+            "response_sha256": live_sha,
+            "badges": {field: True for field in
+                       ("visibility", "license", "last_license_check", "source_authority")}}
+    return {"revision": "2", "source_commit": "abc", "pages": [page],
+            "local_build": [{"page": "index.html", "bytes": 1, "sha256": local_sha}]}
+
+
+def test_report_states_live_bodies_match_local_build(checker):
+    revisions = [{"revision": "2", "date": "2026-12-26", "change": "x"}]
+    report = checker.render_report(_deployment_record("a" * 64, "a" * 64), revisions)
+    assert "before the source correction" not in report
+    assert "1 of 1 live page bodies are byte-identical to the local build" in report
+
+
+def test_report_states_live_bodies_differ_from_local_build(checker):
+    revisions = [{"revision": "2", "date": "2026-12-26", "change": "x"}]
+    report = checker.render_report(_deployment_record("a" * 64, "b" * 64), revisions)
+    assert "0 of 1 live page bodies are byte-identical to the local build" in report
+    assert "has not been shown to be deployed" in report

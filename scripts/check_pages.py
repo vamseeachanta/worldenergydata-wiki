@@ -212,10 +212,17 @@ def render_report(record: dict, revisions: list[dict]) -> str:
             "| Page | Bytes | SHA-256 |", "|---|---|---|"]
     for row in record.get("local_build", []):
         out.append(f"| {row['page']} | {row['bytes']} | `{row['sha256']}` |")
-    out += ["", "## Known limits", "",
-            "Live results describe the retrieved deployment, before the source correction. "
-            "Repeat the check after merge and the Pages rebuild; local rendering does not "
-            "prove that the corrected pages have deployed (Refs #2).", "",
+    local = {row["page"]: row["sha256"] for row in record.get("local_build", [])}
+    same = sum(row.get("response_sha256") is not None
+               and row.get("response_sha256") == local.get(row["page"]) for row in rows)
+    deployed = (f"{same} of {count} live page bodies are byte-identical to the local build "
+                f"of `{record['source_commit']}`. ")
+    if count and same == count:
+        deployed += "The live results therefore describe that build."
+    else:
+        deployed += ("The local build has not been shown to be deployed; repeat the check "
+                     "after merge and the Pages rebuild (Refs #2).")
+    out += ["", "## Known limits", "", deployed, "",
             "Site commit and build time are recorded only when explicitly stated in page metadata. "
             "An HTTP Last-Modified header is retained separately and is not a build time. "
             "No new source-license audit, data validation or quarterly audit was performed. "
