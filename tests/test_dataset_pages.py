@@ -168,3 +168,26 @@ def test_bsee_wells_page_traces_the_eor_and_apm_readers():
     assert "scripts/bsee/build_jackup_activity.py" in text
     for field in ("RIG_ID_NUM", "RIG_NAME", "RIG_TYPE_CODE"):
         assert f"`{field}`" in text, field
+
+
+def test_noaa_ndbc_page_states_publisher_units_and_definitions():
+    """Units and definitions re-read from NDBC Measurement Descriptions and Units (issue #10)."""
+    page = ROOT / "wiki/noaa/ndbc-standard-meteorological.md"
+    text = page.read_text(encoding="utf-8")
+    meta, body = build_pages.split_frontmatter(text)
+    assert "https://www.ndbc.noaa.gov/faq/measdes.shtml" in meta["sources"]
+    assert "units were not read" not in body
+    assert "It was not read for this page" not in body
+    # Publisher's units header row for the stdmet group, as printed on measdes.shtml.
+    assert "degT m/s m/s m sec sec degT hPa degC degC degC nmi hPa ft" in body
+    for phrase in ("highest one-third", "20-minute", "eight-minute", "Mean Lower Low Water",
+                   "labeled BAR in Historical files", "not in Historical files", "UTC"):
+        assert phrase in body, phrase
+
+
+def test_noaa_ndbc_page_records_historical_header_variants():
+    """Yearly stdmet headers differ by year; the positional parser's misreading is stated (issue #10)."""
+    body = (ROOT / "wiki/noaa/ndbc-standard-meteorological.md").read_text(encoding="utf-8")
+    assert "`YY MM DD hh WD WSPD GST WVHT DPD APD MWD BAR ATMP WTMP DEWP VIS`" in body
+    assert "TIDE column as `ptdy`" in body
+    assert "which is right for that file is not established" in body
