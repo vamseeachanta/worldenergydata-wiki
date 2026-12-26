@@ -2,7 +2,7 @@
 title: "NOAA — National Oceanic and Atmospheric Administration"
 tags: [noaa, metocean, wave, wind, current, public-domain]
 added: 2026-05-20
-last_updated: 2026-12-25
+last_updated: 2026-12-26
 domain: noaa
 source_authority: "National Oceanic and Atmospheric Administration (US DOC)"
 visibility: public-federal-data
@@ -12,6 +12,11 @@ last_license_check: 2026-12-18
 sources:
   - https://www.noaa.gov/
   - https://www.weather.gov/disclaimer
+  - https://polar.ncep.noaa.gov/waves/wavewatch/
+  - https://rapidrefresh.noaa.gov/hrrr/
+  - https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast
+  - https://www.ncei.noaa.gov/products/weather-climate-models/climate-forecast-system
+  - https://www.nco.ncep.noaa.gov/pmb/products/rtofs/
   - https://uscode.house.gov/view.xhtml?req=%28title:17%20section:105%20edition:prelim%29
 ---
 
@@ -21,9 +26,21 @@ US Department of Commerce agency providing oceanographic, meteorological, and cl
 
 ## Data corpus scope (agency scope, not library coverage)
 
-- **Wave**: NDBC buoy stations (significant wave height, peak period, wind speed); WaveWatch III hindcasts and forecasts
+- **Wave**: NDBC buoy stations (significant wave height, peak period, wind speed); WaveWatch III forecasts
 - **Wind**: NDBC station wind speed/direction; HRRR / GFS gridded forecasts; CFSR reanalysis
 - **Current**: National Ocean Service tidal currents; RTOFS (Real-Time Ocean Forecast System)
+
+Each product above was checked against its NOAA page on 26 December 2026:
+
+| Product | NOAA page | What the page states |
+|---|---|---|
+| WAVEWATCH III | [WAVEWATCH III Model Description](https://polar.ncep.noaa.gov/waves/wavewatch/) (NCEP) | A third-generation wave model developed at NOAA/NCEP. The page states that its site graphics are not official NWS products. |
+| HRRR | [High-Resolution Rapid Refresh (HRRR)](https://rapidrefresh.noaa.gov/hrrr/) (NOAA Global Systems Laboratory) | The HRRR model product pages, with Alaska, Hawaii and Caribbean domains listed. |
+| GFS | [Global Forecast System (GFS)](https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast) (NCEI) | The GFS data product page. |
+| CFSR | [Climate Forecast System (CFS)](https://www.ncei.noaa.gov/products/weather-climate-models/climate-forecast-system) (NCEI) | Lists the CFS Reanalysis (CFSR) for 1 January 1979 to 31 March 2011, in GRIB2 and BUFR. |
+| RTOFS | [NCEP Data Products RTOFS](https://www.nco.ncep.noaa.gov/pmb/products/rtofs/) (NWS Central Operations) | The Real Time Ocean Forecast System (RTOFS) global model files (HYCOM, 1/12 degree). |
+
+The earlier scope line also listed WaveWatch III hindcasts. The NCEP hindcast directory (`polar.ncep.noaa.gov/waves/hindcasts/`) listed no hindcast product on 26 December 2026, so a current NOAA WAVEWATCH III hindcast product is not established here.
 
 The library wrapper is `worldenergydata.metocean.cli_fetch`. Of the NOAA products above, the worldenergydata source registry currently lists NDBC buoy data and CO-OPS (Tides and Currents) water level and current data; the other products are agency scope, not library coverage.
 
