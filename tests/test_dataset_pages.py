@@ -207,3 +207,23 @@ def test_noaa_coops_page_states_publisher_units_fields_and_datums():
                    # Data API page, "Datum" options the library does not accept.
                    "CRD", "IGLD", "LWD", "lst_ldt"):
         assert phrase in body, phrase
+
+
+def test_noaa_coops_page_states_metadata_api_sensors_affiliations_and_bins():
+    """Sensor IDs, affiliations and bins re-read from the CO-OPS Metadata API page (issue #10)."""
+    meta, body = build_pages.split_frontmatter(
+        (ROOT / "wiki/noaa/coops-tides-and-currents.md").read_text(encoding="utf-8"))
+    assert "https://api.tidesandcurrents.noaa.gov/mdapi/prod/" in meta["sources"]
+    # Superseded statements: the Metadata API page has now been read, and the
+    # client copies affiliations into COOPSStation.metadata.
+    assert "the Metadata API documentation was not read for this page" not in body
+    assert "which the client keeps unread" not in body
+    # Metadata API page, "Sensor": the field is sensorID, "an alphanumeric
+    # designation for the sensor type"; the client looks for a `sensor` key.
+    for phrase in ("`sensorID`", "An alphanumeric designation for the sensor type",
+                   "`s.get(\"sensor\")`",
+                   # "Station" fields: affiliations and portscode.
+                   "A comma separated list of programs or partnerships",
+                   # "Bins" resource: real_time_bin and per-bin depth.
+                   "`real_time_bin`", "Only applicable if sensor orientation is up or down"):
+        assert phrase in body, phrase
