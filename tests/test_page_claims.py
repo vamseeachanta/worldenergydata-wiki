@@ -27,3 +27,21 @@ def test_statute_cited_pages_list_the_statute(page):
 ])
 def test_unsourced_noaa_claims_removed(claim):
     assert claim not in (ROOT / "wiki/noaa/index.md").read_text(encoding="utf-8")
+
+
+# Each agency-scope product on the NOAA page links the NOAA page it was checked against (read 26 Dec 2026).
+NOAA_PRODUCT_SOURCES = {
+    "WAVEWATCH III": "https://polar.ncep.noaa.gov/waves/wavewatch/",
+    "HRRR": "https://rapidrefresh.noaa.gov/hrrr/",
+    "GFS": "https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast",
+    "CFSR": "https://www.ncei.noaa.gov/products/weather-climate-models/climate-forecast-system",
+    "RTOFS": "https://www.nco.ncep.noaa.gov/pmb/products/rtofs/",
+}
+
+
+@pytest.mark.parametrize("product", sorted(NOAA_PRODUCT_SOURCES))
+def test_noaa_agency_products_cite_their_noaa_page(product):
+    meta, body = build_pages.split_frontmatter((ROOT / "wiki/noaa/index.md").read_text(encoding="utf-8"))
+    url = NOAA_PRODUCT_SOURCES[product]
+    assert url in meta["sources"], f"{product}: source not in the frontmatter"
+    assert f"]({url})" in body, f"{product}: no link in the body"
