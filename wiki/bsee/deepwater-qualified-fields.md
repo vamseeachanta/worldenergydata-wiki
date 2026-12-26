@@ -2,7 +2,7 @@
 title: "BSEE deepwater qualified fields (DeepQual raw data)"
 tags: [bsee, fields, leases, deepwater, dataset, deepqual]
 added: 2026-12-25
-last_updated: 2026-12-25
+last_updated: 2026-12-26
 domain: bsee
 source_authority: "Bureau of Safety and Environmental Enforcement (US DOI)"
 visibility: public-federal-data
@@ -11,6 +11,7 @@ contribution_status: us_federal_only
 last_license_check: 2026-12-18
 sources:
   - https://www.data.bsee.gov/Other/Files/DeepQualRawData.zip
+  - https://www.data.bsee.gov/Other/DataTables/FieldDefinitions.aspx
   - https://www.data.bsee.gov/
   - https://www.bsee.gov/site-page/disclaimer
 ---
@@ -39,7 +40,26 @@ The lease-history reader (`worldenergydata.bsee.boem_lease_history`) requires th
 | `FLD_DISCVR_DATE`, `FLD_FIRST_PROD` | field discovery and field first-production dates |
 | `LEASE_QLFY_DATE`, `FIRST_PROD_DATE`, `FLD_LSE_EXPIR_DT` | lease qualification, lease first-production and lease expiry dates |
 
-BSEE's own field definitions were not read for this page. The library's water-depth module states `FLD_AVG_WTR_DPTH` in feet; BSEE's definition of the unit and of the averaging is not stated here.
+### BSEE DeepQual field definitions
+
+BSEE's [Deepwater Natural Gas and Oil Qualified Field Definitions](https://www.data.bsee.gov/Other/DataTables/FieldDefinitions.aspx) page, linked from the [Deepwater Natural Gas and Oil Qualified Fields](https://www.data.bsee.gov/Other/DataTables/DeepQualFields.aspx) query, was read on 26 Dec 2026. It lists the 12 fields above by the same names, with an Oracle data type and length for each.
+
+| Header | BSEE type (length) | BSEE definition, in short |
+|---|---|---|
+| `FLD_NICK_NAME` | VARCHAR2 (45) | an administrative name used in industry for a block, tract or potential field, to keep it confidential |
+| `LEASE_NUMBER` | VARCHAR2 (21) | the number the regulatory agency assigned to the lease |
+| `AREA_CODE` | VARCHAR2 (6) | the abbreviation of an OCS geographical unit |
+| `BLOCK_NUMBER` | VARCHAR2 (18) | a subdivision of an Official Protraction Diagram |
+| `FLD_AVG_WTR_DPTH` | NUMBER (22) | the average water depth for all wells drilled in that field |
+| `BUS_ASC_NAME` | VARCHAR2 (300) | the name of a business associate |
+| `FIELD_NAME_CODE` | VARCHAR2 (24) | the name of the field in which the well is located |
+| `FLD_DISCVR_DATE` | DATE (7) | the date total depth was reached in the first well that penetrated hydrocarbons in the field |
+| `FLD_FIRST_PROD` | DATE (7) | the date any hydrocarbon production is first reported for the field |
+| `LEASE_QLFY_DATE` | DATE (7) | the date a lease is determined capable of production in paying quantities, as established by the Minerals Management Service |
+| `FIRST_PROD_DATE` | DATE (7) | the date a lease is first placed on continuous extraction or flow primarily for sales rather than testing |
+| `FLD_LSE_EXPIR_DT` | DATE (7) | the year and month a lease is no longer associated with a field |
+
+The delimited file of 26 Dec 2026 (`DeepQualRawData.zip`, HTTP `Last-Modified` 26 Dec 2026 10:31:23 GMT, sha256 `560f6ca6…7d3010a5`, member `mv_deep_water_field_leases.txt`) has the same 12 columns in the same order. The page states no unit for `FLD_AVG_WTR_DPTH`; the library's water-depth module takes it in feet, and that unit is not established from BSEE. By its definition the value is a field-level average over all wells drilled in the field, repeated on each lease row, not a water depth at the lease. `FIELD_NAME_CODE` is defined as a field name, but it holds a code (for example `KC875` in the file of 26 Dec 2026).
 
 ## Use
 

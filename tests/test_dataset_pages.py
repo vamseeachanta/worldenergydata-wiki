@@ -311,3 +311,34 @@ def test_bsee_wells_page_states_apd_field_definitions():
             "`mv_apddata_all`", "`WELL_NAME_SFIX`", "67df0ac0…8b939979",
             "`mv_apd_main_all` is not covered"):
         assert phrase in body, phrase
+
+
+def test_bsee_incidents_page_states_incinv_field_definitions():
+    """Incident Investigations field definitions read from the BSEE Data Center (issue #10)."""
+    meta, body = build_pages.split_frontmatter(
+        (ROOT / "wiki/bsee/incidents.md").read_text(encoding="utf-8"))
+    url = "https://www.data.bsee.gov/Other/DataTables/FieldDefinitions.aspx?page=incinv"
+    assert url in meta["sources"], url
+    assert "BSEE's own field definitions were not read for this page" not in body
+    for phrase in (
+            "Incident Investigations Field Definitions",
+            "An indicator of whether a panel was formed to investigate the incident",
+            "completion level of a study",
+            # ACCIDENT_TYPE is read by the library but not on the definitions page.
+            "`ACCIDENT_TYPE` is not on the page"):
+        assert phrase in body, phrase
+
+
+def test_bsee_deepqual_page_states_field_definitions():
+    """Deepwater qualified field definitions read from the BSEE Data Center (issue #10)."""
+    meta, body = build_pages.split_frontmatter(
+        (ROOT / "wiki/bsee/deepwater-qualified-fields.md").read_text(encoding="utf-8"))
+    url = "https://www.data.bsee.gov/Other/DataTables/FieldDefinitions.aspx"
+    assert url in meta["sources"], url
+    assert "BSEE's own field definitions were not read for this page" not in body
+    for phrase in (
+            "Deepwater Natural Gas and Oil Qualified Field Definitions",
+            "average water depth for all wells drilled in that field",
+            "capable of production in paying quantities",
+            "no longer associated with a field"):
+        assert phrase in body, phrase
