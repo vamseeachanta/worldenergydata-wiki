@@ -244,6 +244,27 @@ def test_noaa_crm_page_states_volume_datums_resolution_and_sign():
         assert phrase in body, phrase
 
 
+def test_usgs_3dep_page_states_publisher_resolution_coverage_and_datum():
+    """Resolution, coverage and vertical datum re-read from the 3DEP service and FGDC metadata (issue #10)."""
+    meta, body = build_pages.split_frontmatter(
+        (ROOT / "wiki/usgs/3dep-elevation.md").read_text(encoding="utf-8"))
+    assert ("https://thor-f5.er.usgs.gov/ngtoc/metadata/waf/elevation/1-3_arc-second/"
+            "TX_Houston_B24/USGS_13_n30w096_20260623.xml") in meta["sources"]
+    assert "They were not re-read from the USGS pages for this page." not in body
+    # FGDC metadata of USGS_13_n30w096_20260623: NAVD 88 in metres, NAD83 horizontal.
+    for phrase in ("North American Vertical Datum of 1988", "`altunits` meters",
+                   "North American Datum of 1983", "10,812 by 10,812",
+                   # Image service catalogue and keyProperties, 26 Dec 2026.
+                   "`VerticalDatum`", "`ByAttribute`", "`Best`", "December 21, 2026",
+                   "-60.304", "3,922.473", "`NoData`",
+                   # TNM products API: five dated versions of n30w096, all under historical/.
+                   "USGS_13_n30w096_20260623.tif", "487,781,914",
+                   # Catalogue and FGDC labels outside CONUS: NAVD 88 everywhere, realised datum open.
+                   "`USGS_13_n22w158_20250611`", "`USGS_13_s14w171_20130911`",
+                   "realised datum of the island-area source data is not established"):
+        assert phrase in body, phrase
+
+
 def test_noaa_crm_page_states_the_mixed_datums_of_the_older_volumes():
     """NCEI product page FAQ: pre-2013 CRMs keep each source's vertical datum (issue #10)."""
     meta, body = build_pages.split_frontmatter(

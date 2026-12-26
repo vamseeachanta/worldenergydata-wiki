@@ -2,7 +2,7 @@
 title: "USGS 3DEP elevation (dynamic image service and staged tiles)"
 tags: [usgs, 3dep, elevation, dem, terrain, dataset, geotiff]
 added: 2026-12-25
-last_updated: 2026-12-25
+last_updated: 2026-12-26
 domain: usgs
 source_authority: "US Geological Survey (US DOI)"
 visibility: public-federal-data
@@ -14,6 +14,9 @@ sources:
   - https://tnmaccess.nationalmap.gov/api/v1/docs
   - https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/
   - https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits
+  - https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/keyProperties?f=json
+  - https://www.sciencebase.gov/catalog/item/6a427cc51ba49b09ad1760c5
+  - https://thor-f5.er.usgs.gov/ngtoc/metadata/waf/elevation/1-3_arc-second/TX_Houston_B24/USGS_13_n30w096_20260623.xml
 ---
 
 # USGS 3DEP elevation (dynamic image service and staged tiles)
@@ -23,7 +26,7 @@ The USGS 3D Elevation Program (3DEP) publishes bare-earth digital elevation mode
 | Item | Value in the library |
 |---|---|
 | Modules | `worldenergydata.field_development.terrain` (`fetch_dem`, `find_dem_tiles`) and `worldenergydata.field_development.terrain_tiles` (`download_dem_tile`) |
-| Catalogue | `src/worldenergydata/field_development/terrain_sources.yml`, entries `usgs_3dep_dem` and `usgs_3dep_staged_tiles` (both `status: verified`, `verified_on: 2026-07-10`) |
+| Catalogue | `src/worldenergydata/field_development/terrain_sources.yml`, entries `usgs_3dep_dem` and `usgs_3dep_staged_tiles` (both `status: verified`, `verified_on: 2026-12-26` on library main; first verified 2026-07-10) |
 | Source registry | `data/catalog/source-registry.yml`, group `terrain`, update frequency `continual` for both entries |
 | Coverage (catalogue) | Onshore US: CONUS, Alaska, Hawaii and territories |
 | Format | GeoTIFF |
@@ -51,6 +54,44 @@ Without an `out_path` the file goes to the system temporary directory under a na
 
 The catalogue gives 1/3 arc-second (about 10 m) resolution in 1 x 1 degree tiles. Its 2026-07-10 verification of tile `n30w096` reported 487,781,914 bytes, which is why the tile route has an explicit byte budget.
 
+## Publisher metadata (re-read 26 Dec 2026)
+
+The values below were read from USGS on 26 Dec 2026, about 11:05 UTC. They describe the service and one tile on that date; the service is republished as new 3DEP data appear.
+
+**Image service** (`ImageServer?f=json` and `keyProperties?f=json`):
+
+| Item | Publisher value |
+|---|---|
+| Description | bare-earth DEM "based on multi-resolution USGS DEM sources"; data "published as of December 21, 2026" |
+| Copyright text | "USGS National Map 3D Elevation Program (3DEP). December 22, 2026." |
+| Data type, pixel type, bands | `Elevation`, `F32`, 1 band |
+| Service spatial reference | WKID 102100 (EPSG:3857, Web Mercator); `exportImage` reprojects to the `imageSR` the library sends |
+| Service extent | longitude -180 to 180, latitude about -15.002 to 84.002 (the Web Mercator extent converted); this is the mosaic's bounding box, not a statement of data coverage |
+| Cell sizes | `LowCellSize` 0.9999999900119095 (about 1 m); `HighCellSize` 16 |
+| Statistics over the mosaic | minimum -60.304, maximum 3,922.473 |
+| Mosaic rule | `ByAttribute`, sorted by the catalogue field `Best`; resampling `Bilinear` |
+| Catalogue fields | include `DEM_Type`, `Source`, `VerticalDatum`, `Resolution_X`, `Resolution_Y`, `AcquisitionDate`, `pubdate` |
+
+The service metadata names no elevation unit. A query of the catalogue at 29.75 N, 95.35 W returned seven 3DEP items: the 1 arc-second and 1/3 arc-second tiles `n30w096` (`pubdate` 20260623), two 1/9 arc-second 2007-2009 county DEMs, and two 1 m lidar projects (`TX_Houston_B24`, `TX_CoastalRegion_2018_A18`). Each gives `VerticalDatum` "North American Vertical Datum of 1988 (NAVD 88)". The remaining items were overview rasters with no datum. The `Best` order picks among these items per pixel, so one clip can mix sources and resolutions. The same catalogue query, limited to `ProductName` `USGS_3DEP`, was run at one point in each area outside CONUS. The FGDC metadata of the newest 1/3 arc-second tile there was also read:
+
+| Area, point | 3DEP items at the point | Catalogue `VerticalDatum` | FGDC `altdatum`, `altunits` of the newest 1/3 arc-second tile |
+|---|---|---|---|
+| Alaska, 61.20 N 149.90 W | 5 (1, 1/3 and 1/9 arc-second, 5 m IfSAR) | NAVD 88 on all | `USGS_13_n62w150_20130911`: NAVD 1988, meters |
+| Hawaii, 21.30 N 157.85 W | 3 (1, 1/3 arc-second, 1 m lidar `HI_NOAAMauiOahu_2020_B20`) | NAVD 88 on all | `USGS_13_n22w158_20250611`: NAVD 1988, meters |
+| Puerto Rico, 18.40 N 66.10 W | 10 (1, 1/3 arc-second, 1 m lidar) | NAVD 88 on all | `USGS_13_n19w067_20260722`: NAVD 1988, meters |
+| US Virgin Islands, 18.34 N 64.93 W | 3 (1 arc-second, 1 m lidar) | NAVD 88 on all | not read |
+| Guam, 13.45 N 144.75 E | 4 (1, 1/3 and 1/9 arc-second) | NAVD 88 on all | `USGS_13_n14e144_20130911`: NAVD 1988, meters |
+| American Samoa, 14.28 S 170.70 W | 2 (1, 1/3 arc-second) | NAVD 88 on all | `USGS_13_s14w171_20130911`: NAVD 1988, meters |
+
+The publisher labels every item NAVD 88, in island areas as well as in CONUS and Alaska. Whether NAVD 88 is the realised datum of the island-area source data is not established here: the extent of NAVD 88 was not read from a National Geodetic Survey source (the NGS datum pages load their text by script and returned none to this read), and the source-lidar reports were not read. Until that is settled, an island-area elevation should carry the publisher's label with this caveat.
+
+`identify` at 29.75 N, 95.35 W returned 13.2543. At 27.0 N, 92.0 W (Gulf of Mexico, offshore) it returned `NoData`: the service has no offshore depths there.
+
+**Staged tile** (TNM products API and the tile's FGDC metadata):
+
+- The products API lists five dated versions of `n30w096` for the box 95.4-95.3 W, 29.7-29.8 N, all under `historical/`. The newest, published 2026-06-23, is `USGS_13_n30w096_20260623.tif` with 487,781,914 bytes. The `current/` object `USGS_13_n30w096.tif` has the same byte count (HEAD request, `Last-Modified` 24 Jun 2026).
+- FGDC metadata of that product: `altdatum` North American Vertical Datum of 1988, `altunits` meters, `altres` 1.000000; horizontal datum North American Datum of 1983 (`horizdn`), ellipsoid GRS 80, geographic coordinates in decimal degrees; cell size 9.259259e-05 degrees (1/3 arc-second); 10,812 by 10,812 cells, so each 1-degree tile overlaps its neighbours by six cells on every side.
+
 ## Refusals
 
 - A box outside ±180 degrees longitude or ±90 degrees latitude, or with a minimum not below its maximum, is refused. So is a pixel size that is not a positive integer.
@@ -69,7 +110,8 @@ The catalogue gives 1/3 arc-second (about 10 m) resolution in 1 x 1 degree tiles
 - This page describes the services and how the library reads them. It publishes no elevations. Cite the box, the size and the retrieval time with any value taken from a clip.
 - A successful download establishes byte transport only. The module states that TIFF structure, coordinate reference system, vertical datum, coverage, NoData and suitability for engineering use are not evaluated.
 - 3DEP covers the onshore US. Offshore depths need a bathymetry source; see the [NOAA NCEI Coastal Relief Model](../noaa/ncei-coastal-relief-model.md) page.
-- The resolution, coverage and verification figures above are the library catalogue's record of 2026-07-10. They were not re-read from the USGS pages for this page.
+- The publisher values above cover the service on 26 Dec 2026, the catalogue items at one point near Houston and one tile. The NoData value written into a clip or tile, and the realised vertical datum of the island-area data, are not established on this page.
+- Elevations are NAVD 88 heights (orthometric, metres) at the point and tile read. A comparison with a bathymetry grid needs a datum transformation: the [NOAA NCEI Coastal Relief Model](../noaa/ncei-coastal-relief-model.md) page gives that grid's datums.
 
 ## Cross-references
 
