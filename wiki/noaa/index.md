@@ -13,6 +13,7 @@ sources:
   - https://www.noaa.gov/
   - https://www.weather.gov/disclaimer
   - https://polar.ncep.noaa.gov/waves/wavewatch/
+  - https://polar.ncep.noaa.gov/waves/hindcasts/
   - https://rapidrefresh.noaa.gov/hrrr/
   - https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast
   - https://www.ncei.noaa.gov/products/weather-climate-models/climate-forecast-system
@@ -26,7 +27,7 @@ US Department of Commerce agency providing oceanographic, meteorological, and cl
 
 ## Data corpus scope (agency scope, not library coverage)
 
-- **Wave**: NDBC buoy stations (significant wave height, peak period, wind speed); WaveWatch III forecasts
+- **Wave**: NDBC buoy stations (significant wave height, peak period, wind speed); WaveWatch III forecasts and archived hindcasts
 - **Wind**: NDBC station wind speed/direction; HRRR / GFS gridded forecasts; CFSR reanalysis
 - **Current**: National Ocean Service tidal currents; RTOFS (Real-Time Ocean Forecast System)
 
@@ -40,7 +41,7 @@ Each product above was checked against its NOAA page on 26 December 2026:
 | CFSR | [Climate Forecast System (CFS)](https://www.ncei.noaa.gov/products/weather-climate-models/climate-forecast-system) (NCEI) | Lists the CFS Reanalysis (CFSR) for 1 January 1979 to 31 March 2011, in GRIB2 and BUFR. |
 | RTOFS | [NCEP Data Products RTOFS](https://www.nco.ncep.noaa.gov/pmb/products/rtofs/) (NWS Central Operations) | The Real Time Ocean Forecast System (RTOFS) global model files (HYCOM, 1/12 degree). |
 
-The earlier scope line also listed WaveWatch III hindcasts. The NCEP hindcast directory (`polar.ncep.noaa.gov/waves/hindcasts/`) listed no hindcast product on 26 December 2026, so a current NOAA WAVEWATCH III hindcast product is not established here.
+NCEP's hindcast directory ([`polar.ncep.noaa.gov/waves/hindcasts/`](https://polar.ncep.noaa.gov/waves/hindcasts/), read 26 December 2026) holds two archived WAVEWATCH III hindcasts: `nww3/`, with GRIB files for 1997-01 to 2007-11 (131 months), and `multi_1/`, with monthly folders for 2005-02 to 2019-05 (172 months; for example `multi_1/200502/gribs/` holds GRIB2 wave height, peak period and direction files). The directory's former index page is named `index.php.shutdown.29Aug2023`. Whether NOAA still generates new hindcasts is not established; the archives themselves are listed.
 
 The library wrapper is `worldenergydata.metocean.cli_fetch`. Of the NOAA products above, the worldenergydata source registry currently lists NDBC buoy data and CO-OPS (Tides and Currents) water level and current data; the other products are agency scope, not library coverage.
 
