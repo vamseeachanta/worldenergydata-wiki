@@ -191,3 +191,19 @@ def test_noaa_ndbc_page_records_historical_header_variants():
     assert "`YY MM DD hh WD WSPD GST WVHT DPD APD MWD BAR ATMP WTMP DEWP VIS`" in body
     assert "TIDE column as `ptdy`" in body
     assert "which is right for that file is not established" in body
+
+
+def test_noaa_coops_page_states_publisher_units_fields_and_datums():
+    """Units, response fields and datums re-read from the CO-OPS Data API pages (issue #10)."""
+    meta, body = build_pages.split_frontmatter(
+        (ROOT / "wiki/noaa/coops-tides-and-currents.md").read_text(encoding="utf-8"))
+    assert "https://api.tidesandcurrents.noaa.gov/api/prod/responseHelp.html" in meta["sources"]
+    assert "The publisher's API page was not read for this page" not in body
+    assert "the API page was not reachable" not in body
+    # Data API page, "Units": metric currents in cm/s, english currents in knots.
+    for phrase in ("Currents data is in cm/s", "Currents data is in knots",
+                   # Response Help, "Currents": b is the bin number, not a depth.
+                   "Bin number", "Sigma", "Quality Assurance/Quality Control level",
+                   # Data API page, "Datum" options the library does not accept.
+                   "CRD", "IGLD", "LWD", "lst_ldt"):
+        assert phrase in body, phrase

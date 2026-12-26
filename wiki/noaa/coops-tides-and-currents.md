@@ -2,22 +2,23 @@
 title: "NOAA CO-OPS tides and currents (water level, tide prediction and current API)"
 tags: [noaa, coops, tides, water-level, currents, metocean, dataset]
 added: 2026-12-25
-last_updated: 2026-12-25
+last_updated: 2026-12-26
 domain: noaa
 source_authority: "Center for Operational Oceanographic Products and Services, National Ocean Service, National Oceanic and Atmospheric Administration (US DOC)"
 visibility: public-federal-data
 license: public-domain
 contribution_status: mixed_private_contributors
-last_license_check: 2026-10-14
+last_license_check: 2026-12-26
 sources:
   - https://api.tidesandcurrents.noaa.gov/api/prod/
+  - https://api.tidesandcurrents.noaa.gov/api/prod/responseHelp.html
   - https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json
   - https://tidesandcurrents.noaa.gov/disclaimers.html
 ---
 
 # NOAA CO-OPS tides and currents (water level, tide prediction and current API)
 
-The Center for Operational Oceanographic Products and Services (CO-OPS) serves observed water levels, tide predictions and current measurements from its station network through a data API and a metadata API. The worldenergydata source registry (`data/catalog/source-registry.yml`, group `metocean`, dataset `coops`) gives `https://api.tidesandcurrents.noaa.gov/api/prod` as the address, with a daily update frequency. The publisher's API page was not read for this page; its content is reported here only as the library's source register records it.
+The Center for Operational Oceanographic Products and Services (CO-OPS) serves observed water levels, tide predictions and current measurements from its station network through a data API and a metadata API. The worldenergydata source registry (`data/catalog/source-registry.yml`, group `metocean`, dataset `coops`) gives `https://api.tidesandcurrents.noaa.gov/api/prod` as the address, with a daily update frequency. The publisher's units, options and response fields below are from the [CO-OPS Data Retrieval API](https://api.tidesandcurrents.noaa.gov/api/prod/) page and its [Data API Response Help](https://api.tidesandcurrents.noaa.gov/api/prod/responseHelp.html) page, both read 26 December 2026.
 
 ## Endpoints
 
@@ -43,6 +44,32 @@ The metocean source register (`source_register.json`, entry `coops`) records:
 - access check of 14 October 2026: HTTP 200, 2,178 bytes for the example request, no account required, `content_validated: false`; station list HTTP 200, 777,394 bytes;
 - status `pending_data_probe`, update disabled: "this source is not integrated into the normalized update workflow".
 
+## Publisher's units, datums and fields
+
+**Units** (Data API page, "Units"). The `units=` option takes `metric` or `english`. The page states for `metric`: "Celsius, meters, cm/s appropriate for the data", and "Currents data is in cm/s"; visibility is in kilometres. For `english`: "fahrenheit, feet, knots", and "Currents data is in knots"; visibility is in nautical miles. The library always sends `metric`.
+
+**Time zone** (Data API page, "Time Zone"). `gmt` (Greenwich Mean Time), `lst` (local standard time, not corrected for daylight saving time) and `lst_ldt` (local standard time, corrected for daylight saving time when appropriate), local to the station. `monthly_mean` ignores the option, and the Great Lakes `daily_mean` needs `lst`.
+
+**Datum** (Data API page, "Datum"). A datum is mandatory for every water level product except Air Gap. The options are:
+
+| Option | Publisher's description (summary) | In the library's `DATUMS` |
+|---|---|---|
+| `CRD` | Columbia River Datum; certain Columbia River stations only | no |
+| `IGLD` | International Great Lakes Datum; Great Lakes stations only | no |
+| `LWD` | Great Lakes Low Water Datum (nautical chart datum for the Great Lakes); Great Lakes stations only | no |
+| `MHHW` | Mean Higher High Water | yes |
+| `MHW` | Mean High Water | yes |
+| `MTL` | Mean Tide Level | yes |
+| `MSL` | Mean Sea Level | yes |
+| `MLW` | Mean Low Water | yes |
+| `MLLW` | Mean Lower Low Water (nautical chart datum for all US coastal waters); subordinate tide prediction stations must use it | yes |
+| `NAVD` | North American Vertical Datum; not available for all stations | yes |
+| `STND` | Station Datum, the original reference of the station's data | yes |
+
+The page also states that the `datums` product is no longer on the Data API and points to the CO-OPS Metadata API, which is the endpoint `fetch_datums` uses.
+
+**Response fields** (Response Help page). Preliminary water level: `t` time of the observation; `v` measured water level height; `s` Sigma, the standard deviation of the 1 second samples used to compute the height; `f` data flags, in the order O (count of 1 second samples outside a 3-sigma band about the mean), F (flat tolerance limit exceeded), R (rate of change tolerance limit exceeded) and L (maximum or minimum expected height exceeded); `q` Quality Assurance/Quality Control level, `p` preliminary or `v` verified. Currents: `t` time; `s` measured current speed; `d` current direction in degrees; `b` Bin number; then echo intensity and correlation magnitude per beam, in counts. The currents field list has no `f`.
+
 ## Parsers
 
 | Method | Product and fields read | Record kept |
@@ -60,14 +87,17 @@ The metocean source register (`source_register.json`, entry `coops`) records:
 ## Limits
 
 - This page describes the endpoints and how the library reads them. It publishes no station observations, statistics, tidal datums or design values.
-- **Current units.** The source register records metric currents in cm/s. The client stores the speed field unconverted in `COOPSCurrent.speed_ms`, a field named for m/s. Current speeds from this client are therefore not established in m/s until the publisher's units are re-read; the API page was not reachable from the run that wrote this page.
-- The meanings of the `f` flag string, the sensor code `A1` that the client takes as a water-level sensor, and the `s` field of the current records are the library's reading. They were not checked against the publisher's documentation.
+- **Current speed is in cm/s, stored under a m/s name.** The client sends `units=metric`, for which the publisher gives currents in cm/s, and stores the `s` value unconverted in `COOPSCurrent.speed_ms`. A value read from that field as m/s is 100 times too large.
+- **Bin number stored as a depth.** The publisher defines the currents `b` field as the bin number. The client stores it in `COOPSCurrent.bin_depth_m`, a field named for a depth in metres. The bin depth is not established from this client; the publisher's `currents_header` product and the deployment record would give it, and the client reads neither.
+- **Flags.** The client stores the `f` data-flag string in `quality_flag` and documents that field as "v=verified, p=preliminary", which is the publisher's meaning of `q`, a field the client does not read. Whether a water level is preliminary or verified is therefore not established from the record. For currents, which have no `f` field, `quality_flag` is always the default `v`.
+- **Datums.** The client's `DATUMS` list lacks `CRD`, `IGLD` and `LWD`. `fetch_water_level` therefore replaces a Columbia River or Great Lakes datum with MLLW, which the publisher gives as the chart datum for US coastal waters, not the Great Lakes.
+- The sensor code `A1` that the client takes as a water-level sensor is the library's reading; the Metadata API documentation was not read for this page.
 - Times are requested and parsed in GMT; the parsed timestamps carry no time zone.
 - The station metadata include `affiliations`, which the client keeps unread. Partner-operated stations and any station-specific terms were not checked, so the page is marked `mixed_private_contributors`.
 
 ## Public-domain status
 
-The source register quotes the [CO-OPS disclaimers page](https://tidesandcurrents.noaa.gov/disclaimers.html): "The information on government servers are in the public domain, unless specifically annotated otherwise". The quotation was re-checked by the register on 14 October 2026 (HTTP 200); it was not re-read for this page.
+The source register quotes the [CO-OPS disclaimers page](https://tidesandcurrents.noaa.gov/disclaimers.html): "The information on government servers are in the public domain, unless specifically annotated otherwise". The quotation was re-checked by the register on 14 October 2026 (HTTP 200) and re-read on the page, section "Use of Data and Products", on 26 December 2026. The same sentence continues "and may be used freely by the public".
 
 ## Cross-references
 
