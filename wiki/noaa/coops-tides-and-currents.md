@@ -12,13 +12,14 @@ last_license_check: 2026-12-26
 sources:
   - https://api.tidesandcurrents.noaa.gov/api/prod/
   - https://api.tidesandcurrents.noaa.gov/api/prod/responseHelp.html
+  - https://api.tidesandcurrents.noaa.gov/mdapi/prod/
   - https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json
   - https://tidesandcurrents.noaa.gov/disclaimers.html
 ---
 
 # NOAA CO-OPS tides and currents (water level, tide prediction and current API)
 
-The Center for Operational Oceanographic Products and Services (CO-OPS) serves observed water levels, tide predictions and current measurements from its station network through a data API and a metadata API. The worldenergydata source registry (`data/catalog/source-registry.yml`, group `metocean`, dataset `coops`) gives `https://api.tidesandcurrents.noaa.gov/api/prod` as the address, with a daily update frequency. The publisher's units, options and response fields below are from the [CO-OPS Data Retrieval API](https://api.tidesandcurrents.noaa.gov/api/prod/) page and its [Data API Response Help](https://api.tidesandcurrents.noaa.gov/api/prod/responseHelp.html) page, both read 26 December 2026.
+The Center for Operational Oceanographic Products and Services (CO-OPS) serves observed water levels, tide predictions and current measurements from its station network through a data API and a metadata API. The worldenergydata source registry (`data/catalog/source-registry.yml`, group `metocean`, dataset `coops`) gives `https://api.tidesandcurrents.noaa.gov/api/prod` as the address, with a daily update frequency. The publisher's units, options and response fields below are from the [CO-OPS Data Retrieval API](https://api.tidesandcurrents.noaa.gov/api/prod/) page and its [Data API Response Help](https://api.tidesandcurrents.noaa.gov/api/prod/responseHelp.html) page, both read 26 December 2026. The station, sensor and bin fields are from the [CO-OPS Metadata API v1.0](https://api.tidesandcurrents.noaa.gov/mdapi/prod/) page, read the same day.
 
 ## Endpoints
 
@@ -84,16 +85,28 @@ The page also states that the `datums` product is no longer on the Data API and 
 - `fetch_historical` splits a water-level request longer than 31 days into 31-day requests and sorts the joined result by time.
 - `fetch_realtime` fetches the last 48 hours of water level. The command `worldenergydata fetch coops <station>` calls it and refuses the `--params` and `--datum` options; `--hours` limits only the rows shown, not the period fetched.
 
+## Metadata API: sensors, affiliations and bins
+
+**Station list** (Metadata API page, "Station Collection Types"). The `type=` option selects a collection, for example `waterlevels` ("Stations that actively measure water levels"), `currents` ("Real-time current meter stations that are presently deployed and are actively measuring currents"), `historiccurrents` and `tcoon`. The client sends no `type`. The page does not state which collection a request without `type` returns. On 26 December 2026 that request returned 302 stations, all with numeric IDs. The same day `type=currents` returned 84 stations, and current meter IDs such as `cb0102` are not numeric. The client's station list therefore holds no current meter stations.
+
+**Sensors** (Metadata API page, "Sensor"). Each sensor record carries `status` ("1 if enabled, 0 if disabled"), `refdatum`, `sensorID` ("An alphanumeric designation for the sensor type"), `name`, `elevation`, `message` (the CORMS quality control status message) and `dcp`. The page gives no table of `sensorID` codes. Its only `A1` is an example record for station 1611400 with an empty `name`. On 26 December 2026 the sensor list of station 1611400 had no `A1`: its water level sensors were `U1` "Tsunami WL" and `Y1` "Microwave WL". Test station 8761724 had the same two. That a station has water level data is therefore not established from an `A1` sensor.
+
+The client looks for `A1` with `s.get("sensor")` and for currents with `"current"` in the same key, within `sensors["sensors"]`. The station list returns `sensors` as a link (`self` only), and the expanded sensor list names the field `sensorID`, not `sensor`. Neither test can match, so `has_currents` is always false and `has_water_level` comes from the station's `tidal` flag alone.
+
+**Affiliations** (Metadata API page, station fields). `affiliations` is "A comma separated list of programs or partnerships the station is affiliated with", and `portscode` is a two character code for a station in a Physical Oceanographic Real-Time System (PORTS). The client copies `affiliations` into `COOPSStation.metadata` and does not read `portscode`. On 26 December 2026 the 302 listed stations were affiliated with NWLON (149), PORTS (53), NWLORTS (49), TCOON (18), PORTS and TCOON (10), COASTAL (8) and smaller groups that include Global, USACE and NWS. The page defines `tcoon` only as a station type: "Stations that are affiliated with the Texas Coastal Ocean Observation Network (TCOON)". It does not define the other affiliation codes.
+
+**Bins** (Metadata API page, "Bins"). The bin collection of a current meter station carries `nbr_of_bins`, `units`, `bin_size`, `center_bin_1_dist` and `real_time_bin` ("Main bin used for observations and predictions for real-time applications such as PORTS, text and voice products"). Each bin carries `num` (bin number), `depth` ("Depth of bin. Only applicable if sensor orientation is up or down"), `distance` (for a sideways sensor), `qc_flag`, `ping_int` and `is_pics`. The bins of station `cb0102` (`units=metric`) on 26 December 2026: 15 bins of 1.0 m, centre of bin 1 at 1.4 m, real-time bin 4; bin 1 at 3.51 m depth and bin 2 at 4.51 m. The Metadata API page shows an older example for the same station, with 20 bins and a field `bin` for the bin number. A currents `b` value is a bin number. The client has no bins request, so the depth of a current record is not established from the client.
+
 ## Limits
 
 - This page describes the endpoints and how the library reads them. It publishes no station observations, statistics, tidal datums or design values.
 - **Current speed is in cm/s, stored under a m/s name.** The client sends `units=metric`, for which the publisher gives currents in cm/s, and stores the `s` value unconverted in `COOPSCurrent.speed_ms`. A value read from that field as m/s is 100 times too large.
-- **Bin number stored as a depth.** The publisher defines the currents `b` field as the bin number. The client stores it in `COOPSCurrent.bin_depth_m`, a field named for a depth in metres. The bin depth is not established from this client; the publisher's `currents_header` product and the deployment record would give it, and the client reads neither.
+- **Bin number stored as a depth.** The publisher defines the currents `b` field as the bin number. The client stores it in `COOPSCurrent.bin_depth_m`, a field named for a depth in metres. The bin depth is not established from this client. The Metadata API `bins` resource gives a depth per bin for an up- or down-looking sensor (see above), and the client has no request for it.
 - **Flags.** The client stores the `f` data-flag string in `quality_flag` and documents that field as "v=verified, p=preliminary", which is the publisher's meaning of `q`, a field the client does not read. Whether a water level is preliminary or verified is therefore not established from the record. For currents, which have no `f` field, `quality_flag` is always the default `v`.
 - **Datums.** The client's `DATUMS` list lacks `CRD`, `IGLD` and `LWD`. `fetch_water_level` therefore replaces a Columbia River or Great Lakes datum with MLLW, which the publisher gives as the chart datum for US coastal waters, not the Great Lakes.
-- The sensor code `A1` that the client takes as a water-level sensor is the library's reading; the Metadata API documentation was not read for this page.
+- **Sensor test never matches.** The client reads a `sensor` key that the Metadata API does not return (`sensorID` is the field), so its water level and current meter tests from sensors are always false (see above).
 - Times are requested and parsed in GMT; the parsed timestamps carry no time zone.
-- The station metadata include `affiliations`, which the client keeps unread. Partner-operated stations and any station-specific terms were not checked, so the page is marked `mixed_private_contributors`.
+- The client keeps `affiliations` in `COOPSStation.metadata` but filters nothing by it. The affiliations include partner programs such as TCOON and USACE. Terms for partner-operated stations and each station's `disclaimers` resource were not checked, so the page is marked `mixed_private_contributors`.
 
 ## Public-domain status
 
