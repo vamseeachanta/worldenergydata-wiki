@@ -18,6 +18,7 @@ sources:
   - https://www.data.bsee.gov/Main/RawData.aspx
   - https://www.data.bsee.gov/Main/HtmlPage.aspx?page=borehole
   - https://www.data.bsee.gov/Main/HtmlPage.aspx?page=boreholeFields
+  - https://www.data.bsee.gov/Well/APD/FieldDefinitions.aspx
   - https://www.bsee.gov/site-page/disclaimer
 ---
 
@@ -97,6 +98,32 @@ Code lists (boreholeFields page):
 
 The delimited file of 26 Dec 2026 (`BoreholeRawData.zip`, HTTP `Last-Modified` 26 Dec 2026 10:31:22 GMT, sha256 `74a76c3f…18a966be`) has 26 columns. Every `WELL_TYPE_CODE` value in it is on the type list, and every `BOREHOLE_STAT_CD` value is on the status list (`BP` and `CT` do not occur). The definitions page does not cover five of its columns: `WELL_TD_SS`, `WELL_BP_ST_KICKOFF_MD`, `CASING_CUT_CODE`, `UNDWTR_COMP_STUB` and `REGION_CODE`. Their meanings and codes are therefore not established. `COMPANY_NAME` stands in the delimited file where the fixed dump has Operator Number.
 
+### BSEE APD field definitions
+
+BSEE's [APD/AST/ABP Online Query Field Definitions](https://www.data.bsee.gov/Well/APD/FieldDefinitions.aspx) page was read on 26 Dec 2026. It lists 24 fields by the same names as the delimited headers of the `mv_apddata_all` member, with an Oracle data type and length for each.
+
+| Header | BSEE type (length) | BSEE definition, in short |
+|---|---|---|
+| `API_WELL_NUMBER` | VARCHAR2 (36) | 2-digit state code, 3-digit county code (pseudo codes offshore), 5-digit unique well code and, where it applies, a 2-digit sidetrack code, as defined in API Bulletin D12A |
+| `MMS_COMPANY_NUM` | VARCHAR2 (15) | number MMS assigned to the business entity, individual or agency |
+| `BUS_ASC_NAME` | VARCHAR2 (300) | name of the business associate |
+| `BOTM_AREA_CODE`, `BOTM_BLOCK_NUM`, `BOTM_LEASE_NUM` | VARCHAR2 (6, 18, 21) | OCS area abbreviation, protraction-diagram block and lease of the bottom-hole location |
+| `DISTRICT_CODE` | NUMBER | sub-office of an OCS regional office with delegated field-operations authority |
+| `APD_RECEIVED_DT` | DATE | date the APD was received by the district office |
+| `SURF_N_S_DIST`, `SURF_E_W_DIST` | NUMBER | distance from the borehole surface location to the north or south, and the east or west, block boundary |
+| `SURF_N_S_CODE`, `SURF_E_W_CODE` | VARCHAR2 (3) | whether that distance is measured from the north (`N`) or south (`S`), and the east (`E`) or west (`W`), boundary |
+| `SURF_AREA_CODE`, `SURF_BLOCK_NUM`, `SURF_LEASE_NUM` | VARCHAR2 (6, 18, 21) | area, block and lease of the surface location |
+| `WELL_NAME` | VARCHAR2 (18) | name assigned to the well, a special name or the name of its property |
+| `WATER_DEPTH` | NUMBER | depth of the water at a well or platform location from the water level to the mud line |
+| `RIG_ID_NUM`, `RIG_NAME` | NUMBER; VARCHAR2 (300) | MMS internal rig number; rig name assigned by the drilling contractor |
+| `SURF_X_COORD_LOC`, `SURF_Y_COORD_LOC` | NUMBER | east-west and north-south coordinates of the surface location |
+| `SURF_LATITUDE`, `SURF_LONGITUDE` | NUMBER | angles on the spheroid; a positive value denotes north or east |
+| `APD_APRV_DATE` | DATE | date the APD was approved by MMS Field Operations |
+
+Units: the page states no unit for `WATER_DEPTH`, `SURF_N_S_DIST` and `SURF_E_W_DIST` (its distance definitions say "footage or distance"), no projection or datum for the X and Y coordinates, and no horizontal datum for the latitude and longitude. No `SURF_LONGITUDE` in the file of 26 Dec 2026 is positive, which is consistent with west longitude under the stated sign rule. The page gives no code list; every `SURF_N_S_CODE` value in that file is `N` or `S`, and every `SURF_E_W_CODE` value is `E` or `W`.
+
+The delimited file of 26 Dec 2026 (`APDRawData.zip`, HTTP `Last-Modified` 26 Dec 2026 10:30:53 GMT, sha256 `67df0ac0…8b939979`) has two members. `mv_apddata_all` has 26 columns: the 24 defined fields plus `WELL_NAME_SFIX` and `REGION_CODE`, which the page does not cover, so their meanings and codes are not established. `mv_apd_main_all` is not covered by the page: it has 63 columns (for example `SN_APD`, `PERMIT_TYPE`, `KICKOFF_POINT_MD`, `SUBSEA_BOP_FLAG`, `RIG_TYPE_CODE`, `RATED_WTR_DEPTH`), and those definitions are not established. Some of its headers spell a defined field differently (`SURF_BLOCK_NUMBER`, `SURF_E_W_DISTANCE`); that they mean the same is assumed by name only.
+
 ## Use
 
 - Well activity: the WAR reader (`worldenergydata.bsee.data.loaders.block.war_data`) reads `mv_war_main`. The rig-day, intervention-demand and completion-activity analyses under `worldenergydata.bsee.analysis` use it.
@@ -109,7 +136,7 @@ The delimited file of 26 Dec 2026 (`BoreholeRawData.zip`, HTTP `Last-Modified` 2
 
 - This page describes the files and how the library reads them. It publishes no well, borehole or permit values.
 - The EOR and APM tables are pinned but not described field by field here. The fields named under Use are the ones the library code checks or keeps (worldenergydata `main` at `bebb83dd`); their definitions and code values were not read from BSEE.
-- BSEE's field definitions and code lists were read for the Borehole file only (26 Dec 2026). For the eWell and APD files they were not read.
+- BSEE's field definitions were read for the Borehole file and for the APD member `mv_apddata_all` (26 Dec 2026). For the eWell files and the APD member `mv_apd_main_all` they were not read.
 - The Borehole definitions describe the fixed-width dump. The delimited header names are paired with the aliases by name, not by a BSEE cross-walk.
 
 ## Cross-references

@@ -295,3 +295,19 @@ def test_bsee_wells_page_states_borehole_field_definitions_and_codes():
             "26 columns", "`CASING_CUT_CODE`", "`UNDWTR_COMP_STUB`", "`REGION_CODE`",
             "74a76c3f…18a966be"):
         assert phrase in body, phrase
+
+
+def test_bsee_wells_page_states_apd_field_definitions():
+    """APD/AST/ABP field definitions read from the BSEE Data Center (issue #10)."""
+    meta, body = build_pages.split_frontmatter(
+        (ROOT / "wiki/bsee/wells.md").read_text(encoding="utf-8"))
+    url = "https://www.data.bsee.gov/Well/APD/FieldDefinitions.aspx"
+    assert url in meta["sources"], url
+    assert "For the eWell and APD files they were not read." not in body
+    for phrase in (
+            "APD/AST/ABP Online Query Field Definitions", "`APD_RECEIVED_DT`", "`APD_APRV_DATE`",
+            "received by the district office", "from the water level to the mud line",
+            # Delimited member of 26 Dec 2026 against the definitions page.
+            "`mv_apddata_all`", "`WELL_NAME_SFIX`", "67df0ac0…8b939979",
+            "`mv_apd_main_all` is not covered"):
+        assert phrase in body, phrase
