@@ -258,5 +258,8 @@ def test_usgs_3dep_page_states_publisher_resolution_coverage_and_datum():
                    "`VerticalDatum`", "`ByAttribute`", "`Best`", "December 21, 2026",
                    "-60.304", "3,922.473", "`NoData`",
                    # TNM products API: five dated versions of n30w096, all under historical/.
-                   "USGS_13_n30w096_20260623.tif", "487,781,914"):
+                   "USGS_13_n30w096_20260623.tif", "487,781,914",
+                   # Catalogue and FGDC labels outside CONUS: NAVD 88 everywhere, realised datum open.
+                   "`USGS_13_n22w158_20250611`", "`USGS_13_s14w171_20130911`",
+                   "realised datum of the island-area source data is not established"):
         assert phrase in body, phrase
