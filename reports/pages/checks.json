@@ -7,11 +7,11 @@
         "source_authority": true,
         "visibility": true
       },
-      "bytes": 6746,
+      "bytes": 8452,
       "data_limits": true,
       "page": "index.html",
       "provenance": true,
-      "sha256": "579fea915a562384cf2f4395dc0e2ce1953b24055f6a02a82eae401acf3adf3d",
+      "sha256": "0d3afe99557fde2e53047fadfcc7d167ea4be3fe9db50cb5689ab37fe755a804",
       "site_build_time": null,
       "site_commit": null
     },
@@ -22,11 +22,11 @@
         "source_authority": true,
         "visibility": true
       },
-      "bytes": 5921,
+      "bytes": 8458,
       "data_limits": true,
       "page": "bsee.html",
       "provenance": true,
-      "sha256": "9dec5b0406fc63248b90f41c9d3196827c831f19b8a4f341f5a77ef0ba25a41f",
+      "sha256": "3dfcdbc2cbf96fe32fbb883a4e8bfd557aa976ad860d0445094a18f9269c0fa1",
       "site_build_time": null,
       "site_commit": null
     },
@@ -37,11 +37,116 @@
         "source_authority": true,
         "visibility": true
       },
-      "bytes": 5827,
+      "bytes": 9166,
+      "data_limits": true,
+      "page": "bsee-deepwater-qualified-fields.html",
+      "provenance": true,
+      "sha256": "1a0a6cd323c4d670b2ac7ec0f0f529d5420631a2847787dc01c6d66349862cec",
+      "site_build_time": null,
+      "site_commit": null
+    },
+    {
+      "badges": {
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
+      },
+      "bytes": 10881,
+      "data_limits": true,
+      "page": "bsee-incidents.html",
+      "provenance": true,
+      "sha256": "371ef24057c7c34daa2759750deb4fdd11dc1e418d17cf9fc6e1ee124e8cd647",
+      "site_build_time": null,
+      "site_commit": null
+    },
+    {
+      "badges": {
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
+      },
+      "bytes": 9257,
+      "data_limits": true,
+      "page": "bsee-permitted-structures.html",
+      "provenance": true,
+      "sha256": "47b5ae7e43e3f8004c1727a1594001fe5e5af1bd9a6701b18b3d104fc987b052",
+      "site_build_time": null,
+      "site_commit": null
+    },
+    {
+      "badges": {
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
+      },
+      "bytes": 9826,
+      "data_limits": true,
+      "page": "bsee-pipelines.html",
+      "provenance": true,
+      "sha256": "5b868c352e9739066d084ce52993d4078aea9206b3d923a33ade4906b2304895",
+      "site_build_time": null,
+      "site_commit": null
+    },
+    {
+      "badges": {
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
+      },
+      "bytes": 8501,
+      "data_limits": true,
+      "page": "bsee-platform-structures.html",
+      "provenance": true,
+      "sha256": "14b1704101b5de5908f5aaa32b6e699398d901bf2c580c15391c4ae5cb2ba5e4",
+      "site_build_time": null,
+      "site_commit": null
+    },
+    {
+      "badges": {
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
+      },
+      "bytes": 7693,
+      "data_limits": true,
+      "page": "bsee-production.html",
+      "provenance": true,
+      "sha256": "6c29970bf1ffc9950acbacad1920b32d75a95b5f367b188cea08e8e8ffb0067d",
+      "site_build_time": null,
+      "site_commit": null
+    },
+    {
+      "badges": {
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
+      },
+      "bytes": 19704,
+      "data_limits": true,
+      "page": "bsee-wells.html",
+      "provenance": true,
+      "sha256": "69c6cc56a7fbe66716703c02cf39ff5a4b0f60c7445546f25abffbd6a60edcef",
+      "site_build_time": null,
+      "site_commit": null
+    },
+    {
+      "badges": {
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
+      },
+      "bytes": 9772,
       "data_limits": true,
       "page": "noaa.html",
       "provenance": true,
-      "sha256": "8fce9468e98e82662d7e160306f6ca35735c75dc81708f427b310c2040c4ad32",
+      "sha256": "b5897061297198ce55d1641c91776e4dec9c3164d613cc46fe8990b0f15d0572",
       "site_build_time": null,
       "site_commit": null
     },
@@ -52,11 +157,56 @@
         "source_authority": true,
         "visibility": true
       },
-      "bytes": 5774,
+      "bytes": 21463,
+      "data_limits": true,
+      "page": "noaa-coops-tides-and-currents.html",
+      "provenance": true,
+      "sha256": "dd7a0bcd11552278cd4271e001653ae7665634989f7a569c9f71911cc500919f",
+      "site_build_time": null,
+      "site_commit": null
+    },
+    {
+      "badges": {
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
+      },
+      "bytes": 18141,
+      "data_limits": true,
+      "page": "noaa-ncei-coastal-relief-model.html",
+      "provenance": true,
+      "sha256": "8a19d2408553c46058125a13b3838fb2893f2ad71b24ccee7e30c88068c3df1b",
+      "site_build_time": null,
+      "site_commit": null
+    },
+    {
+      "badges": {
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
+      },
+      "bytes": 15359,
+      "data_limits": true,
+      "page": "noaa-ndbc-standard-meteorological.html",
+      "provenance": true,
+      "sha256": "e65f5fc9cbc0550caad07c54456e60d66560b1a08d6be7007592585888666617",
+      "site_build_time": null,
+      "site_commit": null
+    },
+    {
+      "badges": {
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
+      },
+      "bytes": 6795,
       "data_limits": true,
       "page": "usgs.html",
       "provenance": true,
-      "sha256": "5dae49c249dcb7ef89a72ebc5045fcb973d24f015a0fbf4cf872f2cf9e051f84",
+      "sha256": "4a1ae7981cc51b7b53b70851204d17e29f5e9360463ca1615744d4ee119b9001",
       "site_build_time": null,
       "site_commit": null
     },
@@ -67,11 +217,41 @@
         "source_authority": true,
         "visibility": true
       },
-      "bytes": 6190,
+      "bytes": 17660,
+      "data_limits": true,
+      "page": "usgs-3dep-elevation.html",
+      "provenance": true,
+      "sha256": "34eb620758377e18fbcbbea2ede13b6634d31b42f99f29c386d8b739c37fbf66",
+      "site_build_time": null,
+      "site_commit": null
+    },
+    {
+      "badges": {
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
+      },
+      "bytes": 9656,
+      "data_limits": true,
+      "page": "usgs-earthquake-events.html",
+      "provenance": true,
+      "sha256": "a30d8cb66368468c4d7e7aeb4798c4aa63ac0773fd8e1e93e99a5a9b8c893aa2",
+      "site_build_time": null,
+      "site_commit": null
+    },
+    {
+      "badges": {
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
+      },
+      "bytes": 6798,
       "data_limits": true,
       "page": "mms.html",
       "provenance": true,
-      "sha256": "8586f7364a44d74e83a714c51f6f20b777d63e397ec33ba8b556d2c0892cb86e",
+      "sha256": "48f167be78291e54aa4984f50199a72393885a553a86bfd46d1578d27541037b",
       "site_build_time": null,
       "site_commit": null
     }
@@ -79,23 +259,23 @@
   "pages": [
     {
       "badges": {
-        "last_license_check": false,
-        "license": false,
-        "source_authority": false,
-        "visibility": false
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
       },
-      "data_limits": false,
+      "data_limits": true,
       "error": null,
       "expected": {
         "last_license_check": [
-          "2026-05-20"
+          "2026-12-18"
         ],
         "license": [
           "public-domain"
         ],
         "source_authority": [
           "Bureau of Safety and Environmental Enforcement (US DOI)",
-          "Minerals Management Service (US DOI, dissolved 2010)",
+          "Minerals Management Service (US DOI, reorganized 2010–2011)",
           "National Oceanic and Atmospheric Administration (US DOC)",
           "US Geological Survey (US DOI)"
         ],
@@ -103,15 +283,15 @@
           "public-federal-data"
         ]
       },
-      "http_last_modified": "Mon, 22 Jun 2026 15:26:31 GMT",
+      "http_last_modified": "Sat, 26 Dec 2026 12:26:11 GMT",
       "http_status": 200,
       "page": "index.html",
-      "passed": false,
-      "provenance": false,
-      "request_started_at": "2026-10-14T21:27:12Z",
-      "response_bytes": 2213,
-      "response_sha256": "452dd5effffaf4d2a0037b01c47a3addf50b17c9990c7d2ae65842f77c92cd2b",
-      "retrieved_at": "2026-10-14T21:27:12Z",
+      "passed": true,
+      "provenance": true,
+      "request_started_at": "2026-12-26T14:57:25Z",
+      "response_bytes": 8452,
+      "response_sha256": "0d3afe99557fde2e53047fadfcc7d167ea4be3fe9db50cb5689ab37fe755a804",
+      "retrieved_at": "2026-12-26T14:57:25Z",
       "site_build_time": null,
       "site_commit": null,
       "url": "https://vamseeachanta.github.io/worldenergydata-wiki/index.html"
@@ -121,13 +301,13 @@
         "last_license_check": true,
         "license": true,
         "source_authority": true,
-        "visibility": false
+        "visibility": true
       },
-      "data_limits": false,
+      "data_limits": true,
       "error": null,
       "expected": {
         "last_license_check": [
-          "2026-05-20"
+          "2026-12-18"
         ],
         "license": [
           "public-domain"
@@ -139,15 +319,15 @@
           "public-federal-data"
         ]
       },
-      "http_last_modified": "Mon, 22 Jun 2026 15:26:30 GMT",
+      "http_last_modified": "Sat, 26 Dec 2026 12:26:13 GMT",
       "http_status": 200,
       "page": "bsee.html",
-      "passed": false,
+      "passed": true,
       "provenance": true,
-      "request_started_at": "2026-10-14T21:27:13Z",
-      "response_bytes": 3454,
-      "response_sha256": "f77a6ec1dd1e957bbbde7a9612b6b4a82b5858362f6deb9e65a6c6e4a7c73b89",
-      "retrieved_at": "2026-10-14T21:27:13Z",
+      "request_started_at": "2026-12-26T14:57:26Z",
+      "response_bytes": 8458,
+      "response_sha256": "3dfcdbc2cbf96fe32fbb883a4e8bfd557aa976ad860d0445094a18f9269c0fa1",
+      "retrieved_at": "2026-12-26T14:57:27Z",
       "site_build_time": null,
       "site_commit": null,
       "url": "https://vamseeachanta.github.io/worldenergydata-wiki/bsee.html"
@@ -157,13 +337,265 @@
         "last_license_check": true,
         "license": true,
         "source_authority": true,
-        "visibility": false
+        "visibility": true
       },
-      "data_limits": false,
+      "data_limits": true,
       "error": null,
       "expected": {
         "last_license_check": [
-          "2026-05-20"
+          "2026-12-18"
+        ],
+        "license": [
+          "public-domain"
+        ],
+        "source_authority": [
+          "Bureau of Safety and Environmental Enforcement (US DOI)"
+        ],
+        "visibility": [
+          "public-federal-data"
+        ]
+      },
+      "http_last_modified": "Sat, 26 Dec 2026 12:26:13 GMT",
+      "http_status": 200,
+      "page": "bsee-deepwater-qualified-fields.html",
+      "passed": true,
+      "provenance": true,
+      "request_started_at": "2026-12-26T14:57:28Z",
+      "response_bytes": 9166,
+      "response_sha256": "1a0a6cd323c4d670b2ac7ec0f0f529d5420631a2847787dc01c6d66349862cec",
+      "retrieved_at": "2026-12-26T14:57:28Z",
+      "site_build_time": null,
+      "site_commit": null,
+      "url": "https://vamseeachanta.github.io/worldenergydata-wiki/bsee-deepwater-qualified-fields.html"
+    },
+    {
+      "badges": {
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
+      },
+      "data_limits": true,
+      "error": null,
+      "expected": {
+        "last_license_check": [
+          "2026-12-18"
+        ],
+        "license": [
+          "public-domain"
+        ],
+        "source_authority": [
+          "Bureau of Safety and Environmental Enforcement (US DOI)"
+        ],
+        "visibility": [
+          "public-federal-data"
+        ]
+      },
+      "http_last_modified": "Sat, 26 Dec 2026 12:26:13 GMT",
+      "http_status": 200,
+      "page": "bsee-incidents.html",
+      "passed": true,
+      "provenance": true,
+      "request_started_at": "2026-12-26T14:57:29Z",
+      "response_bytes": 10881,
+      "response_sha256": "371ef24057c7c34daa2759750deb4fdd11dc1e418d17cf9fc6e1ee124e8cd647",
+      "retrieved_at": "2026-12-26T14:57:29Z",
+      "site_build_time": null,
+      "site_commit": null,
+      "url": "https://vamseeachanta.github.io/worldenergydata-wiki/bsee-incidents.html"
+    },
+    {
+      "badges": {
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
+      },
+      "data_limits": true,
+      "error": null,
+      "expected": {
+        "last_license_check": [
+          "2026-12-18"
+        ],
+        "license": [
+          "public-domain"
+        ],
+        "source_authority": [
+          "Bureau of Safety and Environmental Enforcement (US DOI)"
+        ],
+        "visibility": [
+          "public-federal-data"
+        ]
+      },
+      "http_last_modified": "Sat, 26 Dec 2026 12:26:13 GMT",
+      "http_status": 200,
+      "page": "bsee-permitted-structures.html",
+      "passed": true,
+      "provenance": true,
+      "request_started_at": "2026-12-26T14:57:30Z",
+      "response_bytes": 9257,
+      "response_sha256": "47b5ae7e43e3f8004c1727a1594001fe5e5af1bd9a6701b18b3d104fc987b052",
+      "retrieved_at": "2026-12-26T14:57:30Z",
+      "site_build_time": null,
+      "site_commit": null,
+      "url": "https://vamseeachanta.github.io/worldenergydata-wiki/bsee-permitted-structures.html"
+    },
+    {
+      "badges": {
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
+      },
+      "data_limits": true,
+      "error": null,
+      "expected": {
+        "last_license_check": [
+          "2026-12-18"
+        ],
+        "license": [
+          "public-domain"
+        ],
+        "source_authority": [
+          "Bureau of Safety and Environmental Enforcement (US DOI)"
+        ],
+        "visibility": [
+          "public-federal-data"
+        ]
+      },
+      "http_last_modified": "Sat, 26 Dec 2026 12:26:11 GMT",
+      "http_status": 200,
+      "page": "bsee-pipelines.html",
+      "passed": true,
+      "provenance": true,
+      "request_started_at": "2026-12-26T14:57:31Z",
+      "response_bytes": 9826,
+      "response_sha256": "5b868c352e9739066d084ce52993d4078aea9206b3d923a33ade4906b2304895",
+      "retrieved_at": "2026-12-26T14:57:31Z",
+      "site_build_time": null,
+      "site_commit": null,
+      "url": "https://vamseeachanta.github.io/worldenergydata-wiki/bsee-pipelines.html"
+    },
+    {
+      "badges": {
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
+      },
+      "data_limits": true,
+      "error": null,
+      "expected": {
+        "last_license_check": [
+          "2026-12-18"
+        ],
+        "license": [
+          "public-domain"
+        ],
+        "source_authority": [
+          "Bureau of Safety and Environmental Enforcement (US DOI)"
+        ],
+        "visibility": [
+          "public-federal-data"
+        ]
+      },
+      "http_last_modified": "Sat, 26 Dec 2026 12:26:11 GMT",
+      "http_status": 200,
+      "page": "bsee-platform-structures.html",
+      "passed": true,
+      "provenance": true,
+      "request_started_at": "2026-12-26T14:57:32Z",
+      "response_bytes": 8501,
+      "response_sha256": "14b1704101b5de5908f5aaa32b6e699398d901bf2c580c15391c4ae5cb2ba5e4",
+      "retrieved_at": "2026-12-26T14:57:32Z",
+      "site_build_time": null,
+      "site_commit": null,
+      "url": "https://vamseeachanta.github.io/worldenergydata-wiki/bsee-platform-structures.html"
+    },
+    {
+      "badges": {
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
+      },
+      "data_limits": true,
+      "error": null,
+      "expected": {
+        "last_license_check": [
+          "2026-12-18"
+        ],
+        "license": [
+          "public-domain"
+        ],
+        "source_authority": [
+          "Bureau of Safety and Environmental Enforcement (US DOI)"
+        ],
+        "visibility": [
+          "public-federal-data"
+        ]
+      },
+      "http_last_modified": "Sat, 26 Dec 2026 12:26:11 GMT",
+      "http_status": 200,
+      "page": "bsee-production.html",
+      "passed": true,
+      "provenance": true,
+      "request_started_at": "2026-12-26T14:57:33Z",
+      "response_bytes": 7693,
+      "response_sha256": "6c29970bf1ffc9950acbacad1920b32d75a95b5f367b188cea08e8e8ffb0067d",
+      "retrieved_at": "2026-12-26T14:57:34Z",
+      "site_build_time": null,
+      "site_commit": null,
+      "url": "https://vamseeachanta.github.io/worldenergydata-wiki/bsee-production.html"
+    },
+    {
+      "badges": {
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
+      },
+      "data_limits": true,
+      "error": null,
+      "expected": {
+        "last_license_check": [
+          "2026-12-18"
+        ],
+        "license": [
+          "public-domain"
+        ],
+        "source_authority": [
+          "Bureau of Safety and Environmental Enforcement (US DOI)"
+        ],
+        "visibility": [
+          "public-federal-data"
+        ]
+      },
+      "http_last_modified": "Sat, 26 Dec 2026 12:26:11 GMT",
+      "http_status": 200,
+      "page": "bsee-wells.html",
+      "passed": true,
+      "provenance": true,
+      "request_started_at": "2026-12-26T14:57:35Z",
+      "response_bytes": 19704,
+      "response_sha256": "69c6cc56a7fbe66716703c02cf39ff5a4b0f60c7445546f25abffbd6a60edcef",
+      "retrieved_at": "2026-12-26T14:57:35Z",
+      "site_build_time": null,
+      "site_commit": null,
+      "url": "https://vamseeachanta.github.io/worldenergydata-wiki/bsee-wells.html"
+    },
+    {
+      "badges": {
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
+      },
+      "data_limits": true,
+      "error": null,
+      "expected": {
+        "last_license_check": [
+          "2026-12-18"
         ],
         "license": [
           "public-domain"
@@ -175,15 +607,15 @@
           "public-federal-data"
         ]
       },
-      "http_last_modified": "Mon, 22 Jun 2026 15:26:30 GMT",
+      "http_last_modified": "Sat, 26 Dec 2026 12:26:13 GMT",
       "http_status": 200,
       "page": "noaa.html",
-      "passed": false,
+      "passed": true,
       "provenance": true,
-      "request_started_at": "2026-10-14T21:27:14Z",
-      "response_bytes": 3360,
-      "response_sha256": "8d2b5f85c08836b32c7906d90dac621a0da4871f230a68717a60a1bbb6c29ef9",
-      "retrieved_at": "2026-10-14T21:27:14Z",
+      "request_started_at": "2026-12-26T14:57:36Z",
+      "response_bytes": 9772,
+      "response_sha256": "b5897061297198ce55d1641c91776e4dec9c3164d613cc46fe8990b0f15d0572",
+      "retrieved_at": "2026-12-26T14:57:36Z",
       "site_build_time": null,
       "site_commit": null,
       "url": "https://vamseeachanta.github.io/worldenergydata-wiki/noaa.html"
@@ -193,13 +625,121 @@
         "last_license_check": true,
         "license": true,
         "source_authority": true,
-        "visibility": false
+        "visibility": true
       },
-      "data_limits": false,
+      "data_limits": true,
       "error": null,
       "expected": {
         "last_license_check": [
-          "2026-05-20"
+          "2026-12-26"
+        ],
+        "license": [
+          "public-domain"
+        ],
+        "source_authority": [
+          "Center for Operational Oceanographic Products and Services, National Ocean Service, National Oceanic and Atmospheric Administration (US DOC)"
+        ],
+        "visibility": [
+          "public-federal-data"
+        ]
+      },
+      "http_last_modified": "Sat, 26 Dec 2026 12:26:11 GMT",
+      "http_status": 200,
+      "page": "noaa-coops-tides-and-currents.html",
+      "passed": true,
+      "provenance": true,
+      "request_started_at": "2026-12-26T14:57:37Z",
+      "response_bytes": 21463,
+      "response_sha256": "dd7a0bcd11552278cd4271e001653ae7665634989f7a569c9f71911cc500919f",
+      "retrieved_at": "2026-12-26T14:57:37Z",
+      "site_build_time": null,
+      "site_commit": null,
+      "url": "https://vamseeachanta.github.io/worldenergydata-wiki/noaa-coops-tides-and-currents.html"
+    },
+    {
+      "badges": {
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
+      },
+      "data_limits": true,
+      "error": null,
+      "expected": {
+        "last_license_check": [
+          "2026-07-10"
+        ],
+        "license": [
+          "public-domain"
+        ],
+        "source_authority": [
+          "National Centers for Environmental Information, National Oceanic and Atmospheric Administration (US DOC)"
+        ],
+        "visibility": [
+          "public-federal-data"
+        ]
+      },
+      "http_last_modified": "Sat, 26 Dec 2026 12:26:11 GMT",
+      "http_status": 200,
+      "page": "noaa-ncei-coastal-relief-model.html",
+      "passed": true,
+      "provenance": true,
+      "request_started_at": "2026-12-26T14:57:38Z",
+      "response_bytes": 18141,
+      "response_sha256": "8a19d2408553c46058125a13b3838fb2893f2ad71b24ccee7e30c88068c3df1b",
+      "retrieved_at": "2026-12-26T14:57:38Z",
+      "site_build_time": null,
+      "site_commit": null,
+      "url": "https://vamseeachanta.github.io/worldenergydata-wiki/noaa-ncei-coastal-relief-model.html"
+    },
+    {
+      "badges": {
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
+      },
+      "data_limits": true,
+      "error": null,
+      "expected": {
+        "last_license_check": [
+          "2026-12-18"
+        ],
+        "license": [
+          "public-domain"
+        ],
+        "source_authority": [
+          "National Data Buoy Center, National Weather Service, National Oceanic and Atmospheric Administration (US DOC)"
+        ],
+        "visibility": [
+          "public-federal-data"
+        ]
+      },
+      "http_last_modified": "Sat, 26 Dec 2026 12:26:13 GMT",
+      "http_status": 200,
+      "page": "noaa-ndbc-standard-meteorological.html",
+      "passed": true,
+      "provenance": true,
+      "request_started_at": "2026-12-26T14:57:39Z",
+      "response_bytes": 15359,
+      "response_sha256": "e65f5fc9cbc0550caad07c54456e60d66560b1a08d6be7007592585888666617",
+      "retrieved_at": "2026-12-26T14:57:39Z",
+      "site_build_time": null,
+      "site_commit": null,
+      "url": "https://vamseeachanta.github.io/worldenergydata-wiki/noaa-ndbc-standard-meteorological.html"
+    },
+    {
+      "badges": {
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
+      },
+      "data_limits": true,
+      "error": null,
+      "expected": {
+        "last_license_check": [
+          "2026-12-18"
         ],
         "license": [
           "public-domain"
@@ -211,15 +751,15 @@
           "public-federal-data"
         ]
       },
-      "http_last_modified": "Mon, 22 Jun 2026 15:26:31 GMT",
+      "http_last_modified": "Sat, 26 Dec 2026 12:26:13 GMT",
       "http_status": 200,
       "page": "usgs.html",
-      "passed": false,
+      "passed": true,
       "provenance": true,
-      "request_started_at": "2026-10-14T21:27:15Z",
-      "response_bytes": 3307,
-      "response_sha256": "3ba8a7f881c74ffa0c561331b8f043087e20d37766df4a48549e343b2d68a21e",
-      "retrieved_at": "2026-10-14T21:27:16Z",
+      "request_started_at": "2026-12-26T14:57:40Z",
+      "response_bytes": 6795,
+      "response_sha256": "4a1ae7981cc51b7b53b70851204d17e29f5e9360463ca1615744d4ee119b9001",
+      "retrieved_at": "2026-12-26T14:57:41Z",
       "site_build_time": null,
       "site_commit": null,
       "url": "https://vamseeachanta.github.io/worldenergydata-wiki/usgs.html"
@@ -229,39 +769,111 @@
         "last_license_check": true,
         "license": true,
         "source_authority": true,
-        "visibility": false
+        "visibility": true
       },
-      "data_limits": false,
+      "data_limits": true,
       "error": null,
       "expected": {
         "last_license_check": [
-          "2026-05-20"
+          "2026-12-18"
         ],
         "license": [
           "public-domain"
         ],
         "source_authority": [
-          "Minerals Management Service (US DOI, dissolved 2010)"
+          "US Geological Survey (US DOI)"
         ],
         "visibility": [
           "public-federal-data"
         ]
       },
-      "http_last_modified": "Mon, 22 Jun 2026 15:26:31 GMT",
+      "http_last_modified": "Sat, 26 Dec 2026 12:26:13 GMT",
+      "http_status": 200,
+      "page": "usgs-3dep-elevation.html",
+      "passed": true,
+      "provenance": true,
+      "request_started_at": "2026-12-26T14:57:42Z",
+      "response_bytes": 17660,
+      "response_sha256": "34eb620758377e18fbcbbea2ede13b6634d31b42f99f29c386d8b739c37fbf66",
+      "retrieved_at": "2026-12-26T14:57:42Z",
+      "site_build_time": null,
+      "site_commit": null,
+      "url": "https://vamseeachanta.github.io/worldenergydata-wiki/usgs-3dep-elevation.html"
+    },
+    {
+      "badges": {
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
+      },
+      "data_limits": true,
+      "error": null,
+      "expected": {
+        "last_license_check": [
+          "2026-12-18"
+        ],
+        "license": [
+          "public-domain"
+        ],
+        "source_authority": [
+          "US Geological Survey (US DOI)"
+        ],
+        "visibility": [
+          "public-federal-data"
+        ]
+      },
+      "http_last_modified": "Sat, 26 Dec 2026 12:26:13 GMT",
+      "http_status": 200,
+      "page": "usgs-earthquake-events.html",
+      "passed": true,
+      "provenance": true,
+      "request_started_at": "2026-12-26T14:57:43Z",
+      "response_bytes": 9656,
+      "response_sha256": "a30d8cb66368468c4d7e7aeb4798c4aa63ac0773fd8e1e93e99a5a9b8c893aa2",
+      "retrieved_at": "2026-12-26T14:57:43Z",
+      "site_build_time": null,
+      "site_commit": null,
+      "url": "https://vamseeachanta.github.io/worldenergydata-wiki/usgs-earthquake-events.html"
+    },
+    {
+      "badges": {
+        "last_license_check": true,
+        "license": true,
+        "source_authority": true,
+        "visibility": true
+      },
+      "data_limits": true,
+      "error": null,
+      "expected": {
+        "last_license_check": [
+          "2026-12-18"
+        ],
+        "license": [
+          "public-domain"
+        ],
+        "source_authority": [
+          "Minerals Management Service (US DOI, reorganized 2010–2011)"
+        ],
+        "visibility": [
+          "public-federal-data"
+        ]
+      },
+      "http_last_modified": "Sat, 26 Dec 2026 12:26:13 GMT",
       "http_status": 200,
       "page": "mms.html",
-      "passed": false,
+      "passed": true,
       "provenance": true,
-      "request_started_at": "2026-10-14T21:27:17Z",
-      "response_bytes": 3723,
-      "response_sha256": "e494e90bda3525281c8b880601215e49c4e08885b0fad85e9761eb20ea4c9e05",
-      "retrieved_at": "2026-10-14T21:27:17Z",
+      "request_started_at": "2026-12-26T14:57:44Z",
+      "response_bytes": 6798,
+      "response_sha256": "48f167be78291e54aa4984f50199a72393885a553a86bfd46d1578d27541037b",
+      "retrieved_at": "2026-12-26T14:57:44Z",
       "site_build_time": null,
       "site_commit": null,
       "url": "https://vamseeachanta.github.io/worldenergydata-wiki/mms.html"
     }
   ],
-  "revision": "1",
+  "revision": "2",
   "site": "https://vamseeachanta.github.io/worldenergydata-wiki/",
-  "source_commit": "8f4890259fcf9e754b1c91faf12127128d239fe3"
+  "source_commit": "b0c900e7e3d241d829baa6139abd2c46a399ecb6"
 }
