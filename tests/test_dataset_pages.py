@@ -227,3 +227,18 @@ def test_noaa_coops_page_states_metadata_api_sensors_affiliations_and_bins():
                    # "Bins" resource: real_time_bin and per-bin depth.
                    "`real_time_bin`", "Only applicable if sensor orientation is up or down"):
         assert phrase in body, phrase
+
+
+def test_noaa_crm_page_states_volume_datums_resolution_and_sign():
+    """Per-volume resolution, datums, units and sign re-read from the NCEI page and each .das (issue #10)."""
+    meta, body = build_pages.split_frontmatter(
+        (ROOT / "wiki/noaa/ncei-coastal-relief-model.md").read_text(encoding="utf-8"))
+    assert "https://www.ngdc.noaa.gov/thredds/catalog/crm/cudem/catalog.xml" in meta["sources"]
+    assert "https://www.ngdc.noaa.gov/thredds/dodsC/crm/crm_vol3.nc.das" in meta["sources"]
+    assert "The library does not establish spatial resolution per volume" not in body
+    # .das of crm/crm_vol3.nc: xyz2grd -I3c, z in meters, positive up.
+    for phrase in ("`-I3c`", '`positive` "up"', "EPSG:3855", "EPSG:5714",
+                   # NCEI product page: the crm/ files are the older 3 arc-second versions.
+                   "Older Versions", "crm_vol3_2023.nc", "crm_vol7_2025.nc",
+                   "13,201 by 10,801", "28,800 by 28,800"):
+        assert phrase in body, phrase
