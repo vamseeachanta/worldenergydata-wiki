@@ -2,7 +2,7 @@
 title: "BSEE wells (Borehole, eWell WAR, EOR and APM, and APD raw data)"
 tags: [bsee, wells, boreholes, war, eor, apm, apd, dataset]
 added: 2026-12-25
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 domain: bsee
 source_authority: "Bureau of Safety and Environmental Enforcement (US DOI)"
 visibility: public-federal-data
@@ -19,6 +19,8 @@ sources:
   - https://www.data.bsee.gov/Main/HtmlPage.aspx?page=borehole
   - https://www.data.bsee.gov/Main/HtmlPage.aspx?page=boreholeFields
   - https://www.data.bsee.gov/Well/APD/FieldDefinitions.aspx
+  - https://www.data.bsee.gov/Well/eWellEOR/FieldDefinitions.aspx
+  - https://www.data.bsee.gov/Well/eWellAPM/FieldDefinitions.aspx
   - https://www.bsee.gov/site-page/disclaimer
 ---
 
@@ -124,6 +126,24 @@ Units: the page states no unit for `WATER_DEPTH`, `SURF_N_S_DIST` and `SURF_E_W_
 
 The delimited file of 26 Dec 2026 (`APDRawData.zip`, HTTP `Last-Modified` 26 Dec 2026 10:30:53 GMT, sha256 `67df0ac0…8b939979`) has two members. `mv_apddata_all` has 26 columns: the 24 defined fields plus `WELL_NAME_SFIX` and `REGION_CODE`, which the page does not cover, so their meanings and codes are not established. `mv_apd_main_all` is not covered by the page: it has 63 columns (for example `SN_APD`, `PERMIT_TYPE`, `KICKOFF_POINT_MD`, `SUBSEA_BOP_FLAG`, `RIG_TYPE_CODE`, `RATED_WTR_DEPTH`), and those definitions are not established. Some of its headers spell a defined field differently (`SURF_BLOCK_NUMBER`, `SURF_E_W_DISTANCE`); that they mean the same is assumed by name only.
 
+### BSEE eWell EOR and APM field definitions
+
+BSEE's [eWell EOR Online Query Field Definitions](https://www.data.bsee.gov/Well/eWellEOR/FieldDefinitions.aspx) and [eWell APM Online Query Field Definitions](https://www.data.bsee.gov/Well/eWellAPM/FieldDefinitions.aspx) pages were read on 27 Dec 2026. The EOR page lists 22 fields and the APM page 15, each with an Oracle data type and length. Fields that the Borehole or APD definitions above already cover with the same meaning (`API_WELL_NUMBER`, `MMS_COMPANY_NUM`, `BUS_ASC_NAME`, `WELL_NAME`, the surface and bottom area, block and lease, `BOREHOLE_STAT_CD`, `BOREHOLE_STAT_DT`, `WELL_TYPE_CODE`, `WATER_DEPTH`, `RIG_ID_NUM`) are not repeated.
+
+| Header | Page | BSEE type (length) | BSEE definition, in short |
+|---|---|---|---|
+| `WELL_NM_ST_SFIX` | EOR, APM | VARCHAR2 (6) | 2-digit suffix to the well number: how many times the well has been drilled to a new geologic objective |
+| `WELL_NM_BP_SFIX` | EOR, APM | VARCHAR2 (6) | 2-digit suffix to the well number: how many times a segment of the wellbore has been re-drilled to the same geologic objective |
+| `SUBSEA_COMPLETION_FLAG`, `SUBSEA_PROTECTION_FLAG`, `SUBSEA_COMPLETION_BUOY_FLAG` | EOR | VARCHAR2 (3) | whether a subsea completion, a subsea protection or a subsea completion buoy exists |
+| `SUBSEA_TREE_HEIGHT_AML` | EOR | NUMBER | height of the subsea tree above the mud line |
+| `OBSTRUCTION_PROTECTION_FLAG`, `OBSTRUCTION_BUOY_FLAG` | EOR | VARCHAR2 (3) | whether an obstruction protection or an obstruction buoy exists |
+| `OBSTRUCTION_TYPE_CD` | EOR | VARCHAR2 (6) | whether an obstruction exists at an abandoned well and, if so, its type |
+| `OBSTRUCTION_HEIGHT_AML` | EOR | NUMBER | height of the obstruction above the mud line |
+
+Units and codes: the EOR page states no unit for `SUBSEA_TREE_HEIGHT_AML` and `OBSTRUCTION_HEIGHT_AML`, and the APM page none for `WATER_DEPTH`. Neither page gives a code list. In the file of 26 Dec 2026 the five flags hold `YES`, `NO` or blank. `OBSTRUCTION_TYPE_CD` holds `NA`, `CS`, `ST`, `TM` or blank; the meanings of `CS`, `ST` and `TM` are not established, because no BSEE code list for them was found. Every `BOREHOLE_STAT_CD` value in `mv_eor_mainquery` and `mv_apm_main`, and every `WELL_TYPE_CODE` value in `mv_apm_main`, is on the Borehole code lists above.
+
+The delimited files of 26 Dec 2026 were checked against the pages: `eWellEORRawData.zip` (HTTP `Last-Modified` 26 Dec 2026 10:36:39 GMT, sha256 `386fa81c…f8775d13`) and `eWellAPMRawData.zip` (10:36:32 GMT, sha256 `3ec2f398…9733b6fd`). All 22 EOR fields are headers of `mv_eor_mainquery`, which has 25 columns; its other three, `SN_EOR`, `EOR_OPERATION_CD` and `OPERATIONAL_NARRATIVE`, are not on the page. All 15 APM fields are headers of `mv_apm_main`, which has 25 columns; its other ten (`SN_APM`, `WELL_NM`, `ACC_STATUS_DATE`, `APM_OP_CD`, `SUB_STAT_DATE`, `SV_TYPE`, `SV_FEET_BML`, `SHUTIN_TUBING_PRSS`, `EST_OPERATION_DAYS`, `WORK_COMMENCES_DATE`) are not on the page. Their meanings are not established beyond the column names. Of the `mv_apm_rig_view` columns that the library keeps, only `RIG_ID_NUM` is defined; `RIG_NAME` and `RIG_TYPE_CODE` are not on the APM page, so the `JU` and `LB` rig types used under Use are the library's reading, not a BSEE definition. The other EOR and APM members are not covered by either page.
+
 ## Use
 
 - Well activity: the WAR reader (`worldenergydata.bsee.data.loaders.block.war_data`) reads `mv_war_main`. The rig-day, intervention-demand and completion-activity analyses under `worldenergydata.bsee.analysis` use it.
@@ -135,8 +155,8 @@ The delimited file of 26 Dec 2026 (`APDRawData.zip`, HTTP `Last-Modified` 26 Dec
 ## Limits
 
 - This page describes the files and how the library reads them. It publishes no well, borehole or permit values.
-- The EOR and APM tables are pinned but not described field by field here. The fields named under Use are the ones the library code checks or keeps (worldenergydata `main` at `bebb83dd`); their definitions and code values were not read from BSEE.
-- BSEE's field definitions were read for the Borehole file and for the APD member `mv_apddata_all` (26 Dec 2026). For the eWell files and the APD member `mv_apd_main_all` they were not read.
+- Of the EOR and APM tables, only `mv_eor_mainquery` and `mv_apm_main` are described field by field here. The fields named under Use are the ones the library code checks or keeps (worldenergydata `main` at `bebb83dd`); `SN_EOR`, `EOR_OPERATION_CD`, `RIG_NAME` and `RIG_TYPE_CODE` have no BSEE definition on the eWell pages.
+- BSEE's field definitions were read for the Borehole file and the APD member `mv_apddata_all` (26 Dec 2026), and for the EOR member `mv_eor_mainquery` and the APM member `mv_apm_main` (27 Dec 2026). For the WAR file, the other EOR and APM members and the APD member `mv_apd_main_all` they were not read.
 - The Borehole definitions describe the fixed-width dump. The delimited header names are paired with the aliases by name, not by a BSEE cross-walk.
 
 ## Cross-references
