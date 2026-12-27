@@ -342,3 +342,33 @@ def test_bsee_deepqual_page_states_field_definitions():
             "capable of production in paying quantities",
             "no longer associated with a field"):
         assert phrase in body, phrase
+
+
+def test_bsee_wells_page_states_eor_and_apm_field_definitions():
+    """eWell EOR and APM field definitions read from the BSEE Data Center (issue #10)."""
+    meta, body = build_pages.split_frontmatter(
+        (ROOT / "wiki/bsee/wells.md").read_text(encoding="utf-8"))
+    for url in ("https://www.data.bsee.gov/Well/eWellEOR/FieldDefinitions.aspx",
+                "https://www.data.bsee.gov/Well/eWellAPM/FieldDefinitions.aspx"):
+        assert url in meta["sources"], url
+    assert "For the eWell files and the APD member `mv_apd_main_all` they were not read." not in body
+    for phrase in (
+            "eWell EOR Online Query Field Definitions", "eWell APM Online Query Field Definitions",
+            "`SUBSEA_TREE_HEIGHT_AML`", "`OBSTRUCTION_TYPE_CD`", "`WELL_NM_BP_SFIX`",
+            # Delimited members of 26 Dec 2026 against the definitions pages.
+            "`SN_EOR`, `EOR_OPERATION_CD` and `OPERATIONAL_NARRATIVE`", "386fa81c…f8775d13",
+            "3ec2f398…9733b6fd",
+            "`RIG_NAME` and `RIG_TYPE_CODE` are not on the APM page"):
+        assert phrase in body, phrase
+
+
+def test_bsee_wells_page_states_war_field_definitions():
+    """eWell WAR field definitions read from the BSEE Data Center (issue #10)."""
+    meta, body = build_pages.split_frontmatter(
+        (ROOT / "wiki/bsee/wells.md").read_text(encoding="utf-8"))
+    assert "https://www.data.bsee.gov/Well/eWellWAR/FieldDefinitions.aspx" in meta["sources"]
+    for phrase in (
+            "eWell WAR Online Query Field Definitions", "`SN_WAR`", "`WAR_START_DT`",
+            "`RAM_TST_PRSS`", "in pounds per square inch", "exactly the 23 headers of the `mv_war_main`",
+            "e1b8f898…2ae6c19e", "publishes none of their values"):
+        assert phrase in body, phrase
