@@ -261,8 +261,22 @@ def test_usgs_3dep_page_states_publisher_resolution_coverage_and_datum():
                    "USGS_13_n30w096_20260623.tif", "487,781,914",
                    # Catalogue and FGDC labels outside CONUS: NAVD 88 everywhere, realised datum open.
                    "`USGS_13_n22w158_20250611`", "`USGS_13_s14w171_20130911`",
-                   "realised datum of the island-area source data is not established"):
+                   "realised datum of the island-area source data"):
         assert phrase in body, phrase
+
+
+def test_usgs_3dep_page_compares_island_labels_with_the_ngs_datums():
+    """NGS GEOID18 technical details name PRVD02 and VIVD09, not NAVD 88, for Puerto Rico and the USVI (issue #10)."""
+    meta, body = build_pages.split_frontmatter(
+        (ROOT / "wiki/usgs/3dep-elevation.md").read_text(encoding="utf-8"))
+    assert "https://geodesy.noaa.gov/GEOID/GEOID18/geoid18_tech_details.shtml" in meta["sources"]
+    for phrase in ("Puerto Rico Vertical Datum of 2002 (PRVD02)",
+                   "Virgin Islands Vertical Datum of 2009 (VIVD09)",
+                   "American Samoa Vertical Datum of 2002 (ASVD02)", "deprecated",
+                   "GEOID12B", "Alaska, Hawaii, Guam and Northern Mariana Islands",
+                   "Jun 10 2020"):
+        assert phrase in body, phrase
+    assert "the NGS datum pages load their text by script and returned none to this read" not in body
 
 
 def test_noaa_crm_page_states_the_mixed_datums_of_the_older_volumes():
