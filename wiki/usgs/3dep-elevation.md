@@ -2,7 +2,7 @@
 title: "USGS 3DEP elevation (dynamic image service and staged tiles)"
 tags: [usgs, 3dep, elevation, dem, terrain, dataset, geotiff]
 added: 2026-12-25
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 domain: usgs
 source_authority: "US Geological Survey (US DOI)"
 visibility: public-federal-data
@@ -17,6 +17,7 @@ sources:
   - https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/keyProperties?f=json
   - https://www.sciencebase.gov/catalog/item/6a427cc51ba49b09ad1760c5
   - https://thor-f5.er.usgs.gov/ngtoc/metadata/waf/elevation/1-3_arc-second/TX_Houston_B24/USGS_13_n30w096_20260623.xml
+  - https://geodesy.noaa.gov/GEOID/GEOID18/geoid18_tech_details.shtml
 ---
 
 # USGS 3DEP elevation (dynamic image service and staged tiles)
@@ -83,7 +84,17 @@ The service metadata names no elevation unit. A query of the catalogue at 29.75 
 | Guam, 13.45 N 144.75 E | 4 (1, 1/3 and 1/9 arc-second) | NAVD 88 on all | `USGS_13_n14e144_20130911`: NAVD 1988, meters |
 | American Samoa, 14.28 S 170.70 W | 2 (1, 1/3 arc-second) | NAVD 88 on all | `USGS_13_s14w171_20130911`: NAVD 1988, meters |
 
-The publisher labels every item NAVD 88, in island areas as well as in CONUS and Alaska. Whether NAVD 88 is the realised datum of the island-area source data is not established here: the extent of NAVD 88 was not read from a National Geodetic Survey source (the NGS datum pages load their text by script and returned none to this read), and the source-lidar reports were not read. Until that is settled, an island-area elevation should carry the publisher's label with this caveat.
+The publisher labels every item NAVD 88, in island areas as well as in CONUS and Alaska. The National Geodetic Survey names other datums for three of these areas. Its [GEOID18 technical details](https://geodesy.noaa.gov/GEOID/GEOID18/geoid18_tech_details.shtml) page (last modified Jun 10 2020, read 27 December 2026) states that GEOID18 is the hybrid geoid for NAVD 88 in the conterminous United States, the Puerto Rico Vertical Datum of 2002 (PRVD02) and the Virgin Islands Vertical Datum of 2009 (VIVD09). The same page states that GEOID12B remains the official hybrid geoid for Alaska, Hawaii, Guam and Northern Mariana Islands, and that the American Samoa Vertical Datum of 2002 (ASVD02) has been deprecated after major earthquakes.
+
+| Area | Catalogue and FGDC label | Datum named by NGS (GEOID18 technical details) |
+|---|---|---|
+| Puerto Rico | NAVD 88 | PRVD02 |
+| US Virgin Islands | NAVD 88 | VIVD09 |
+| American Samoa | NAVD 88 | ASVD02, deprecated |
+| Alaska | NAVD 88 | not named; GEOID12B is the hybrid geoid |
+| Hawaii, Guam | NAVD 88 | not named; GEOID12B is the hybrid geoid |
+
+The NAVD 88 label therefore disagrees with the datum NGS names in Puerto Rico, the US Virgin Islands and American Samoa. Whether the source lidar there was processed to PRVD02, VIVD09 or ASVD02 and only labelled NAVD 88, or was processed to NAVD 88 through another geoid, is not established: the source-lidar reports were not read. The realised datum of the island-area source data in Hawaii, Guam and Alaska is also not established: the NGS page names a geoid model there but no vertical datum. An island-area elevation should carry the publisher's label, the datum NGS names for that area, and this caveat.
 
 `identify` at 29.75 N, 95.35 W returned 13.2543. At 27.0 N, 92.0 W (Gulf of Mexico, offshore) it returned `NoData`: the service has no offshore depths there.
 
@@ -110,7 +121,7 @@ The publisher labels every item NAVD 88, in island areas as well as in CONUS and
 - This page describes the services and how the library reads them. It publishes no elevations. Cite the box, the size and the retrieval time with any value taken from a clip.
 - A successful download establishes byte transport only. The module states that TIFF structure, coordinate reference system, vertical datum, coverage, NoData and suitability for engineering use are not evaluated.
 - 3DEP covers the onshore US. Offshore depths need a bathymetry source; see the [NOAA NCEI Coastal Relief Model](../noaa/ncei-coastal-relief-model.md) page.
-- The publisher values above cover the service on 26 Dec 2026, the catalogue items at one point near Houston and one tile. The NoData value written into a clip or tile, and the realised vertical datum of the island-area data, are not established on this page.
+- The publisher values above cover the service on 26 Dec 2026, the catalogue items at one point near Houston and one tile. The NoData value written into a clip or tile, and the realised vertical datum of the island-area source data, are not established on this page; the datums NGS names for those areas are in the table above.
 - Elevations are NAVD 88 heights (orthometric, metres) at the point and tile read. A comparison with a bathymetry grid needs a datum transformation: the [NOAA NCEI Coastal Relief Model](../noaa/ncei-coastal-relief-model.md) page gives that grid's datums.
 
 ## Cross-references
